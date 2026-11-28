@@ -16,6 +16,38 @@ export const storeInfo = {
   copyrightYear: 2026,
 
   region: "Maldonado & Punta del Este, Uruguay",
+
+  // Shown in the "Ubicación" section with a map. PLACEHOLDER: set `address` to the shop's street
+  // address. While it is empty the map centres on `mapQuery` and no street line is shown.
+  location: {
+    address: "",
+    mapQuery: "Punta del Este, Maldonado, Uruguay",
+    note: "Retirá tu pedido en el local o pedí envío a domicilio en Maldonado y Punta del Este.",
+  },
+
+  // Frequently asked questions, shown as a collapsible list. Edit, add or remove freely.
+  faq: [
+    {
+      q: "¿Cómo hago un pedido?",
+      a: "Elegí tus productos en el menú, agregalos al pedido y envialo por WhatsApp. Te confirmamos disponibilidad y el total enseguida.",
+    },
+    {
+      q: "¿Puedo pedir medio kilo o cantidades a medida?",
+      a: "Sí. Podés elegir cantidades en medias unidades y dejar instrucciones especiales de corte, espesor o punto en cada producto.",
+    },
+    {
+      q: "¿Hacen envíos a domicilio?",
+      a: "Sí, enviamos en Maldonado y Punta del Este. También podés retirar tu pedido en el local.",
+    },
+    {
+      q: "¿Cómo llega la carne?",
+      a: "Envasada al vacío y en bolsas térmicas, para mantener la cadena de frío hasta tu puerta.",
+    },
+    {
+      q: "¿Cuáles son los medios de pago?",
+      a: "Coordinamos el pago al confirmar tu pedido por WhatsApp.",
+    },
+  ],
   contactNote: "Atención al cliente y pedidos por WhatsApp.",
 
   hours: [

@@ -21,7 +21,7 @@ export default function PastaImage({
       <div
         role="img"
         aria-label={alt}
-        className={`grid place-items-center bg-gradient-to-br from-stone-200 to-stone-300 text-zinc-400 dark:from-zinc-800 dark:to-zinc-900 dark:text-zinc-600 ${className}`}
+        className={`grid place-items-center bg-gradient-to-br from-stone-200 to-stone-300 text-zinc-400 dark:from-card dark:to-background dark:text-muted-foreground/40 ${className}`}
       >
         <Wheat className="h-8 w-8" strokeWidth={1.25} aria-hidden="true" />
       </div>

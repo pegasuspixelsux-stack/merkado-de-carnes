@@ -51,7 +51,7 @@ export default function AboutUsSection() {
           onClick={() => setTouched(!open)}
           className="w-full text-left text-base font-medium text-walnut transition-colors hover:bg-walnut/5 dark:text-white dark:hover:bg-white/5"
         >
-          <span className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-6 py-4">
+          <span className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-3 py-4 md:px-6">
             Conocé sobre nosotros
             <ChevronDown
               className={`h-5 w-5 shrink-0 transition-transform duration-300 motion-reduce:transition-none ${open ? "rotate-180" : ""}`}
@@ -73,7 +73,7 @@ export default function AboutUsSection() {
         }`}
       >
         <div className="min-h-0 overflow-hidden">
-          <div className="mx-auto grid max-w-[1440px] gap-8 border-t border-walnut/15 px-6 py-8 md:grid-cols-2 md:items-center md:gap-12 md:py-12 dark:border-white/10">
+          <div className="mx-auto grid max-w-[1440px] gap-6 border-t border-walnut/15 px-3 py-6 md:grid-cols-2 md:px-6 md:items-center md:gap-12 md:py-12 dark:border-white/10">
             {/* Two photos: a wide main shot with a smaller one overlapping its corner. */}
             <div className="relative pb-10 pr-8 md:pb-12 md:pr-12">
               <PastaImage
@@ -95,7 +95,7 @@ export default function AboutUsSection() {
                 {about.headline}
               </h3>
               <p className="mt-2 text-lg font-medium text-chestnut dark:text-accent">{about.subheadline}</p>
-              <p className="mt-4 text-base leading-relaxed text-muted dark:text-zinc-400">{about.body}</p>
+              <p className="mt-4 text-base leading-relaxed text-muted dark:text-muted-foreground">{about.body}</p>
 
               <ul className="mt-6 grid gap-3 sm:grid-cols-3">
                 {about.highlights.map((h) => (
@@ -104,7 +104,7 @@ export default function AboutUsSection() {
                     className="rounded-xl border border-walnut/15 bg-card p-4 dark:border-white/10"
                   >
                     <p className="text-sm font-semibold text-walnut dark:text-white">{h.title}</p>
-                    <p className="mt-1 text-sm leading-snug text-muted dark:text-zinc-400">{h.text}</p>
+                    <p className="mt-1 text-sm leading-snug text-muted dark:text-muted-foreground">{h.text}</p>
                   </li>
                 ))}
               </ul>

@@ -9,6 +9,8 @@ export interface NavLink {
 export const navLinks: NavLink[] = [
   { label: "Inicio", href: "/" },
   { label: "Menú", href: "/#catalog" },
+  { label: "Preguntas", href: "/#faq" },
+  { label: "Ubicación", href: "/#location" },
   { label: "Sobre nosotros", href: "/#about", opensAbout: true },
   { label: "Contacto", href: "/#contact" }, // the footer's Contact column
 ];

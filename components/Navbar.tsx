@@ -7,24 +7,37 @@ import { useHeroConfig } from "@/hooks/useHeroConfig";
 import OpenAboutLink from "@/components/OpenAboutLink";
 import { navLinks } from "@/config/navLinks";
 import { storeInfo } from "@/config/storeInfo";
-import { Menu, Search, X } from "lucide-react";
+import { Menu, Search, SlidersHorizontal, X } from "lucide-react";
 
 // The links are shared with the footer (config/navLinks.ts). "Sobre nosotros" also opens the About
 // band. The admin login lives in the footer.
 const links = navLinks;
 
 const iconBtn =
-  "grid h-10 w-10 place-items-center rounded-full text-walnut transition-colors hover:bg-walnut/5 dark:text-zinc-300 dark:hover:bg-white/10";
+  "grid h-10 w-10 place-items-center rounded-full text-walnut transition-colors hover:bg-walnut/5 dark:text-foreground/90 dark:hover:bg-white/10";
 const field =
-  "w-full rounded-full border border-walnut/15 bg-walnut/[0.05] py-2 pl-10 pr-4 text-sm text-walnut placeholder:text-zinc-500 focus:border-walnut/30 dark:border-white/10 dark:bg-white/5 dark:text-white dark:focus:border-white/30";
+  "w-full rounded-xl border border-walnut/15 bg-walnut/[0.05] py-2 pl-10 pr-4 text-sm text-walnut placeholder:text-muted focus:border-walnut/30 dark:border-white/10 dark:bg-white/5 dark:text-white dark:focus:border-white/30";
 
-type Panel = "menu" | "search" | null;
+type Panel = "menu" | null;
 
 export default function Navbar() {
   // The site name in the bar can be switched off from the admin Hero tab.
   const { config } = useHeroConfig();
-  const urlQuery = useSearchParams().get("q") ?? "";
+  const params = useSearchParams();
+  const urlQuery = params.get("q") ?? "";
   const [panel, setPanel] = useState<Panel>(null);
+
+  // Filters live in the URL (?sort=, ?avail=1); the catalog grid reads them from there.
+  const [showFilters, setShowFilters] = useState(false);
+  const sort = params.get("sort") ?? "default";
+  const onlyAvailable = params.get("avail") === "1";
+  const activeFilters = (onlyAvailable ? 1 : 0) + (sort !== "default" ? 1 : 0);
+  function setParam(key: string, value: string | null) {
+    const url = new URL(window.location.href);
+    if (value) url.searchParams.set(key, value);
+    else url.searchParams.delete(key);
+    window.history.replaceState(null, "", url);
+  }
 
   // False while the page is at the top, where the bar is fully transparent.
   const [scrolled, setScrolled] = useState(false);
@@ -62,10 +75,7 @@ export default function Navbar() {
   // The catalog filters live as you type. The query goes into the URL, which the grid reads.
   function onType(value: string) {
     setQuery(value);
-    const url = new URL(window.location.href);
-    if (value.trim()) url.searchParams.set("q", value);
-    else url.searchParams.delete("q");
-    window.history.replaceState(null, "", url);
+    setParam("q", value.trim() ? value : null);
   }
 
   function submit(e: React.FormEvent) {
@@ -75,9 +85,9 @@ export default function Navbar() {
   }
 
   const searchField = (autoFocus: boolean) => (
-    <form onSubmit={submit} role="search" className="relative w-full">
+    <form onSubmit={submit} role="search" className="relative min-w-0 flex-1">
       <Search
-        className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500"
+        className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
         aria-hidden="true"
       />
       <input
@@ -87,8 +97,25 @@ export default function Navbar() {
         placeholder="Buscá cortes, pollo, achuras"
         aria-label="Buscar en el catálogo"
         autoFocus={autoFocus}
-        className={`${field} [&::-webkit-search-cancel-button]:appearance-none`}
+        className={`${field} pr-12 sm:pr-28 [&::-webkit-search-cancel-button]:appearance-none`}
       />
+      {/* Filters toggle, inside the field on its right edge. */}
+      <button
+        type="button"
+        aria-expanded={showFilters}
+        aria-controls="search-filters"
+        aria-label="Filtros"
+        onClick={() => setShowFilters((v) => !v)}
+        className={`absolute right-1 top-1/2 inline-flex h-[calc(100%-0.5rem)] -translate-y-1/2 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium transition-colors ${
+          showFilters || activeFilters
+            ? "bg-chestnut text-white"
+            : "text-walnut hover:bg-walnut/10 dark:text-foreground/90 dark:hover:bg-white/10"
+        }`}
+      >
+        <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+        <span className="hidden sm:inline">Filtros</span>
+        {activeFilters > 0 && <span aria-hidden="true">({activeFilters})</span>}
+      </button>
     </form>
   );
 
@@ -100,10 +127,10 @@ export default function Navbar() {
           : "border-transparent bg-transparent"
       }`}
     >
-      {/* Mobile: burger left, brand centered, search right. Desktop: brand, links, search. */}
+      {/* Mobile: burger left, brand centered. Desktop: brand, links. Search is in the row below. */}
       <nav
         aria-label="Principal"
-        className={`mx-auto grid h-16 max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-6 md:h-14`}
+        className={`mx-auto grid h-16 max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-3 md:h-14 md:px-6`}
       >
         <div className="col-start-1 row-start-1 flex justify-start md:hidden">
           <button
@@ -112,7 +139,7 @@ export default function Navbar() {
             aria-label={panel === "menu" ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={panel === "menu"}
             aria-controls="mobile-menu"
-            className={`${iconBtn} -ml-2`}
+            className={iconBtn}
           >
             {panel === "menu" ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -131,13 +158,13 @@ export default function Navbar() {
           {links.map((l) => (
             <li key={l.href}>
               {l.opensAbout ? (
-                <OpenAboutLink className="text-sm text-muted transition-colors hover:text-walnut dark:text-zinc-400 dark:hover:text-white">
+                <OpenAboutLink className="text-sm text-muted transition-colors hover:text-walnut dark:text-muted-foreground dark:hover:text-white">
                   {l.label}
                 </OpenAboutLink>
               ) : (
                 <Link
                   href={l.href}
-                  className="text-sm text-muted transition-colors hover:text-walnut dark:text-zinc-400 dark:hover:text-white"
+                  className="text-sm text-muted transition-colors hover:text-walnut dark:text-muted-foreground dark:hover:text-white"
                 >
                   {l.label}
                 </Link>
@@ -146,30 +173,68 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <div className="col-start-3 row-start-1 flex justify-end">
-          <div className="hidden w-64 md:block">{searchField(false)}</div>
-          <button
-            type="button"
-            onClick={() => setPanel((p) => (p === "search" ? null : "search"))}
-            aria-label={panel === "search" ? "Cerrar búsqueda" : "Abrir búsqueda"}
-            aria-expanded={panel === "search"}
-            aria-controls="mobile-search"
-            className={`${iconBtn} -mr-2 md:hidden`}
-          >
-            {panel === "search" ? <X className="h-5 w-5" /> : <Search className="h-5 w-5" />}
-          </button>
-        </div>
+        {/* Empty right column keeps the brand centred on mobile. */}
+        <div className="col-start-3 row-start-1" aria-hidden="true" />
       </nav>
 
+      {/* Search sits in its own row under the nav, always visible, with a filter panel. */}
+      <div className="mx-auto max-w-[1440px] px-3 pb-1.5 md:px-6">
+        <div className="w-full">
+          {searchField(false)}
+
+          {showFilters && (
+            <div
+              id="search-filters"
+              className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-3 rounded-xl border border-walnut/15 bg-background/95 p-4 text-sm text-walnut backdrop-blur-xl dark:border-white/10 dark:text-white"
+            >
+              <label className="flex items-center gap-2">
+                <span className="font-medium">Ordenar por</span>
+                <select
+                  value={sort}
+                  onChange={(e) => setParam("sort", e.target.value === "default" ? null : e.target.value)}
+                  className="rounded-lg border border-walnut/15 bg-background px-3 py-1.5 dark:border-white/10"
+                >
+                  <option value="default">Destacados</option>
+                  <option value="price-asc">Precio: menor a mayor</option>
+                  <option value="price-desc">Precio: mayor a menor</option>
+                  <option value="name">Nombre (A-Z)</option>
+                </select>
+              </label>
+              <label className="flex items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={onlyAvailable}
+                  onChange={(e) => setParam("avail", e.target.checked ? "1" : null)}
+                  className="h-4 w-4 accent-chestnut"
+                />
+                <span className="font-medium">Solo disponibles</span>
+              </label>
+              {activeFilters > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setParam("sort", null);
+                    setParam("avail", null);
+                  }}
+                  className="ml-auto text-chestnut underline"
+                >
+                  Limpiar
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+
       {panel === "menu" && (
-        <div id="mobile-menu" className="border-t border-walnut/15 bg-background/90 px-6 pb-4 backdrop-blur-xl dark:border-white/10 dark:bg-background/90 md:hidden">
+        <div id="mobile-menu" className="border-t border-walnut/15 bg-background/90 px-3 pb-4 backdrop-blur-xl dark:border-white/10 dark:bg-background/90 md:hidden">
           <ul>
             {links.map((l) => (
               <li key={l.href}>
                 {l.opensAbout ? (
                   <OpenAboutLink
                     onClick={() => setPanel(null)}
-                    className="block py-3 text-base text-walnut transition-colors hover:text-walnut dark:text-zinc-300 dark:hover:text-white"
+                    className="block py-3 text-base text-walnut transition-colors hover:text-walnut dark:text-foreground/90 dark:hover:text-white"
                   >
                     {l.label}
                   </OpenAboutLink>
@@ -177,7 +242,7 @@ export default function Navbar() {
                   <Link
                     href={l.href}
                     onClick={() => setPanel(null)}
-                    className="block py-3 text-base text-walnut transition-colors hover:text-walnut dark:text-zinc-300 dark:hover:text-white"
+                    className="block py-3 text-base text-walnut transition-colors hover:text-walnut dark:text-foreground/90 dark:hover:text-white"
                   >
                     {l.label}
                   </Link>
@@ -185,12 +250,6 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
-        </div>
-      )}
-
-      {panel === "search" && (
-        <div id="mobile-search" className="border-t border-walnut/15 bg-background/90 px-6 py-3 backdrop-blur-xl dark:border-white/10 dark:bg-background/90 md:hidden">
-          {searchField(true)}
         </div>
       )}
     </header>

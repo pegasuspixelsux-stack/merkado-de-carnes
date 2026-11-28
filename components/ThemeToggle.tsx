@@ -28,7 +28,7 @@ export default function ThemeToggle() {
     root.classList.toggle("dark", next === "dark");
     root.classList.toggle("light", next === "light");
     try {
-      localStorage.setItem("theme", next);
+      localStorage.setItem("theme-v2", next); // same key as the script in app/layout.tsx
     } catch {
       // Storage can be blocked; the choice still applies for this visit.
     }
@@ -47,7 +47,7 @@ export default function ThemeToggle() {
         type="button"
         onClick={() => apply("light")}
         aria-pressed={theme === "light"}
-        className={`${base} bg-cream text-walnut shadow-sm dark:bg-transparent dark:text-zinc-500 dark:shadow-none dark:hover:text-zinc-200`}
+        className={`${base} bg-cream text-walnut shadow-sm dark:bg-transparent dark:text-muted-foreground dark:shadow-none dark:hover:text-zinc-200`}
       >
         <Sun className="h-3.5 w-3.5" aria-hidden="true" />
         Claro

@@ -4,6 +4,8 @@ import Navbar from "@/components/Navbar";
 import AboutUsSection from "@/components/AboutUsSection";
 import CatalogView from "@/components/catalog/CatalogView";
 import Footer from "@/components/Footer";
+import FaqSection from "@/components/FaqSection";
+import LocationSection from "@/components/LocationSection";
 
 // Both the nav and the catalog read ?q= from the URL, which needs a Suspense boundary.
 // The nav is a sticky bar above the hero, so its fallback is an empty bar of the same height.
@@ -28,6 +30,8 @@ export default function Home() {
       <Suspense fallback={null}>
         <CatalogView />
       </Suspense>
+      <FaqSection />
+      <LocationSection />
       {/* Full width, resting directly on the footer's top line. */}
       <AboutUsSection />
       <Footer />

@@ -100,37 +100,6 @@ function SheetBody({ item, onClose }: { item: PastaItem; onClose: () => void }) 
           <p className="text-2xl font-semibold tracking-tight text-foreground">{formatPrice(item.price)}</p>
         </div>
 
-        <div className="mt-5 flex items-center justify-between">
-          <span className="text-sm font-medium text-foreground">Cantidad</span>
-          <div
-            role="group"
-            aria-label={`Cantidad de ${item.title}`}
-            className="inline-flex items-center rounded-full border border-border p-0.5"
-          >
-            <button
-              type="button"
-              onClick={() => setQuantity((q) => Math.max(QUANTITY_STEP, q - QUANTITY_STEP))}
-              disabled={quantity <= QUANTITY_STEP}
-              aria-label="Quitar media unidad"
-              className={stepBtn}
-            >
-              <Minus className="h-4 w-4" aria-hidden="true" />
-            </button>
-            <output aria-live="polite" className="w-12 text-center text-base font-semibold tabular-nums">
-              {formatQuantity(quantity)}
-            </output>
-            <button
-              type="button"
-              onClick={() => setQuantity((q) => Math.min(MAX_QUANTITY, q + QUANTITY_STEP))}
-              disabled={quantity >= MAX_QUANTITY}
-              aria-label="Agregar media unidad"
-              className={stepBtn}
-            >
-              <Plus className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-
         <div className="mt-5">
           <label htmlFor="item-instructions" className="mb-1.5 block text-sm font-medium text-foreground">
             Instrucciones especiales <span className="font-normal text-muted-foreground">(opcional)</span>
@@ -146,14 +115,44 @@ function SheetBody({ item, onClose }: { item: PastaItem; onClose: () => void }) 
         </div>
       </div>
 
-      <footer className="border-t border-border px-5 py-4">
+      <footer className="flex items-center gap-3 border-t border-border px-5 py-4">
+        {/* Quantity stepper sits right beside the buy button. */}
+        {!soldOut && (
+          <div
+            role="group"
+            aria-label={`Cantidad de ${item.title}`}
+            className="inline-flex shrink-0 items-center rounded-full border border-border p-0.5"
+          >
+            <button
+              type="button"
+              onClick={() => setQuantity((q) => Math.max(QUANTITY_STEP, q - QUANTITY_STEP))}
+              disabled={quantity <= QUANTITY_STEP}
+              aria-label="Quitar media unidad"
+              className={stepBtn}
+            >
+              <Minus className="h-4 w-4" aria-hidden="true" />
+            </button>
+            <output aria-live="polite" className="w-9 text-center text-base font-semibold tabular-nums">
+              {formatQuantity(quantity)}
+            </output>
+            <button
+              type="button"
+              onClick={() => setQuantity((q) => Math.min(MAX_QUANTITY, q + QUANTITY_STEP))}
+              disabled={quantity >= MAX_QUANTITY}
+              aria-label="Agregar media unidad"
+              className={stepBtn}
+            >
+              <Plus className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+        )}
         <button
           type="button"
           onClick={add}
           disabled={soldOut}
-          className="w-full rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-all hover:bg-primary/90 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50"
+          className="min-w-0 flex-1 truncate rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-all hover:bg-primary/90 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50"
         >
-          {soldOut ? "Agotado" : `Agregar al pedido · ${formatPrice(item.price * quantity)}`}
+          {soldOut ? "Agotado" : `Agregar · ${formatPrice(item.price * quantity)}`}
         </button>
       </footer>
     </>

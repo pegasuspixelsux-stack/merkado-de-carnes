@@ -159,171 +159,174 @@ export default function HeroSlideshow({ config }: { config: HeroConfig }) {
   const go = (n: number) => setIndex(((n % count) + count) % count);
 
   return (
-    <section
-      aria-roledescription="carrusel"
-      aria-labelledby="hero-title"
-      onPointerEnter={(e) => e.pointerType === "mouse" && setEngaged(true)}
-      onPointerLeave={(e) => e.pointerType === "mouse" && setEngaged(false)}
-      onFocusCapture={() => setEngaged(true)}
-      onBlurCapture={() => setEngaged(false)}
-      className="@container relative aspect-video md:aspect-square max-h-[calc(100dvh-4rem)] w-full md:max-h-[calc(100dvh-3.5rem)] overflow-hidden bg-zinc-900"
-    >
-      {/* With no slides this stays a quiet solid background. */}
-      {count === 0 && (
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(70%_70%_at_50%_30%,rgb(255_255_255/0.10),transparent_70%)]"
-        />
-      )}
-
-      <div
-        className="absolute inset-0"
-        aria-live={autoplaying ? "off" : "polite"}
+    // Outer padding keeps the rounded hero inset from the screen edges.
+    <div className="mx-auto w-full max-w-[1440px] px-3 pt-1.5 md:px-6 md:pt-2">
+      <section
+        aria-roledescription="carrusel"
+        aria-labelledby="hero-title"
+        onPointerEnter={(e) => e.pointerType === "mouse" && setEngaged(true)}
+        onPointerLeave={(e) => e.pointerType === "mouse" && setEngaged(false)}
+        onFocusCapture={() => setEngaged(true)}
+        onBlurCapture={() => setEngaged(false)}
+        className="@container relative aspect-square max-h-[calc(100dvh-8rem)] w-full overflow-hidden rounded-xl bg-zinc-900 md:max-h-[calc(100dvh-7.5rem)]"
       >
-        {slides.map((slide, i) => (
-          <SlideImage
-            key={slide.id}
-            slide={slide}
-            active={i === current}
-            index={i}
-            count={count}
-            first={i === 0}
+        {/* With no slides this stays a quiet solid background. */}
+        {count === 0 && (
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[radial-gradient(70%_70%_at_50%_30%,rgb(255_255_255/0.10),transparent_70%)]"
           />
-        ))}
-      </div>
+        )}
 
-      {/* Colour and darkness overlays, set in the admin. Colour sits under the darkness layer. */}
-      {overlayColorOpacity > 0 && (
         <div
-          aria-hidden="true"
-          className="absolute inset-0 transition-opacity duration-300 motion-reduce:transition-none"
-          style={{
-            backgroundColor: overlayColor,
-            opacity: overlayColorOpacity / 100,
-          }}
-        />
-      )}
-      {overlayDarkness > 0 && (
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-black transition-opacity duration-300 motion-reduce:transition-none"
-          style={{ opacity: overlayDarkness / 100 }}
-        />
-      )}
-
-      {/* Scrim. Darker and even when text sits on top. Photo-only heroes get just a light touch for the dots, so artwork keeps its colours. */}
-      <div
-        aria-hidden="true"
-        className={`absolute inset-0 ${
-          showTextOverlay
-            ? "bg-gradient-to-r from-black/75 via-black/35 to-transparent"
-            : "bg-gradient-to-b from-transparent via-transparent to-black/20"
-        }`}
-      />
-
-      {showTextOverlay ? (
-        // Left-aligned on phones; a left-hand column from md up.
-        // The text block lines up with the 1440px page column on wide screens.
-        <div className="relative mx-auto h-full w-full max-w-[1440px]">
-          <div className="pointer-events-none relative flex h-full flex-col items-start justify-center p-[clamp(1rem,5cqw,3rem)] text-left md:w-[45%]">
-            <h1
-              id="hero-title"
-              className="text-balance font-semibold leading-[1.02] tracking-tight text-white text-[clamp(1.5rem,6cqw,4rem)] [text-shadow:0_2px_24px_rgb(0_0_0/0.45)]"
-            >
-              {splitInTwo(heading).map((line, i) => (
-                <span key={i} className="block">
-                  {line.split(/(punto exacto)/i).map((part, j) =>
-                    /^punto exacto$/i.test(part) ? (
-                      <span key={j} className="text-amber-400">
-                        {part}
-                      </span>
-                    ) : (
-                      part
-                    ),
-                  )}
-                </span>
-              ))}
-            </h1>
-            {subtext && (
-              <p className="mt-[clamp(0.375rem,1.5cqw,1rem)] max-w-[34ch] text-pretty leading-snug text-white/85 text-[clamp(0.8125rem,2.4cqw,1.25rem)] [text-shadow:0_1px_12px_rgb(0_0_0/0.4)]">
-                {subtext}
-              </p>
-            )}
-            <a
-              href="#catalog"
-              className="pointer-events-auto mt-[clamp(0.75rem,2.5cqw,1.5rem)] inline-flex items-center rounded-full bg-chestnut px-[clamp(1rem,3cqw,2rem)] py-[clamp(0.5rem,1.4cqw,0.875rem)] text-[clamp(0.8125rem,1.8cqw,1.0625rem)] font-medium text-white transition-colors hover:bg-chestnut-hover"
-            >
-              Ver catálogo
-            </a>
-          </div>
+          className="absolute inset-0"
+          aria-live={autoplaying ? "off" : "polite"}
+        >
+          {slides.map((slide, i) => (
+            <SlideImage
+              key={slide.id}
+              slide={slide}
+              active={i === current}
+              index={i}
+              count={count}
+              first={i === 0}
+            />
+          ))}
         </div>
-      ) : (
-        // Text is off, but the page still needs a heading for screen readers and search engines.
-        <h1 id="hero-title" className="sr-only">
-          {heading || "Catálogo de Merkado"}
-        </h1>
-      )}
 
-      {count > 1 && (
-        <>
-          <button
-            type="button"
-            onClick={() => go(current - 1)}
-            aria-label="Diapositiva anterior"
-            className={`${arrowBtn} left-3 sm:left-5`}
-          >
-            <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={() => go(current + 1)}
-            aria-label="Diapositiva siguiente"
-            className={`${arrowBtn} right-3 sm:right-5`}
-          >
-            <ChevronRight className="h-5 w-5" aria-hidden="true" />
-          </button>
+        {/* Colour and darkness overlays, set in the admin. Colour sits under the darkness layer. */}
+        {overlayColorOpacity > 0 && (
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 transition-opacity duration-300 motion-reduce:transition-none"
+            style={{
+              backgroundColor: overlayColor,
+              opacity: overlayColorOpacity / 100,
+            }}
+          />
+        )}
+        {overlayDarkness > 0 && (
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-black transition-opacity duration-300 motion-reduce:transition-none"
+            style={{ opacity: overlayDarkness / 100 }}
+          />
+        )}
 
-          <div className="absolute inset-x-0 bottom-3 flex items-center justify-center sm:bottom-5">
-            <div className="flex items-center rounded-full bg-black/25 px-1.5 backdrop-blur-md">
-              {slides.map((slide, i) => (
-                <button
-                  key={slide.id}
-                  type="button"
-                  onClick={() => go(i)}
-                  aria-label={`Ir a la diapositiva ${i + 1}`}
-                  aria-current={i === current ? "true" : undefined}
-                  className="grid h-7 w-6 place-items-center"
-                >
-                  <span
-                    className={`block h-2 rounded-full bg-white transition-all duration-300 motion-reduce:transition-none ${
-                      i === current ? "w-5 opacity-100" : "w-2 opacity-50"
-                    }`}
-                  />
-                </button>
-              ))}
+        {/* Scrim. Darker and even when text sits on top. Photo-only heroes get just a light touch for the dots, so artwork keeps its colours. */}
+        <div
+          aria-hidden="true"
+          className={`absolute inset-0 ${
+            showTextOverlay
+              ? "bg-gradient-to-r from-black/75 via-black/35 to-transparent"
+              : "bg-gradient-to-b from-transparent via-transparent to-black/20"
+          }`}
+        />
+
+        {showTextOverlay ? (
+          // Left-aligned on phones; a left-hand column from md up.
+          // The text block lines up with the 1440px page column on wide screens.
+          <div className="relative mx-auto h-full w-full max-w-[1440px]">
+            <div className="pointer-events-none relative flex h-full flex-col items-start justify-center p-[clamp(1rem,5cqw,3rem)] text-left md:w-[60%]">
+              <h1
+                id="hero-title"
+                className="text-balance font-semibold leading-[1.02] tracking-tight text-white text-[clamp(2.125rem,9cqw,5.5rem)] [text-shadow:0_2px_24px_rgb(0_0_0/0.45)]"
+              >
+                {splitInTwo(heading).map((line, i) => (
+                  <span key={i} className="block">
+                    {line.split(/(punto exacto)/i).map((part, j) =>
+                      /^punto exacto$/i.test(part) ? (
+                        <span key={j} className="text-amber-400">
+                          {part}
+                        </span>
+                      ) : (
+                        part
+                      ),
+                    )}
+                  </span>
+                ))}
+              </h1>
+              {subtext && (
+                <p className="mt-[clamp(0.375rem,1.5cqw,1rem)] max-w-[34ch] text-pretty leading-snug text-white/85 text-[clamp(1rem,3.2cqw,1.625rem)] [text-shadow:0_1px_12px_rgb(0_0_0/0.4)]">
+                  {subtext}
+                </p>
+              )}
+              <a
+                href="#catalog"
+                className="pointer-events-auto mt-[clamp(0.75rem,2.5cqw,1.5rem)] inline-flex items-center rounded-xl bg-chestnut px-[clamp(1rem,3cqw,2rem)] py-[clamp(0.5rem,1.4cqw,0.875rem)] text-[clamp(0.9375rem,2.2cqw,1.25rem)] font-medium text-white transition-colors hover:bg-chestnut-hover"
+              >
+                Ver catálogo
+              </a>
             </div>
           </div>
+        ) : (
+          // Text is off, but the page still needs a heading for screen readers and search engines.
+          <h1 id="hero-title" className="sr-only">
+            {heading || "Catálogo de Merkado"}
+          </h1>
+        )}
 
-          {enableAutoplay && !reducedMotion && (
+        {count > 1 && (
+          <>
             <button
               type="button"
-              onClick={() => setUserPaused((p) => !p)}
-              aria-label={
-                userPaused
-                  ? "Reanudar la presentación"
-                  : "Pausar la presentación"
-              }
-              className="absolute bottom-3 right-3 grid h-9 w-9 place-items-center rounded-full bg-black/30 text-white backdrop-blur-md transition-colors hover:bg-black/50 sm:bottom-5 sm:right-5"
+              onClick={() => go(current - 1)}
+              aria-label="Diapositiva anterior"
+              className={`${arrowBtn} left-3 sm:left-5`}
             >
-              {userPaused ? (
-                <Play className="h-4 w-4" aria-hidden="true" />
-              ) : (
-                <Pause className="h-4 w-4" aria-hidden="true" />
-              )}
+              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
             </button>
-          )}
-        </>
-      )}
-    </section>
+            <button
+              type="button"
+              onClick={() => go(current + 1)}
+              aria-label="Diapositiva siguiente"
+              className={`${arrowBtn} right-3 sm:right-5`}
+            >
+              <ChevronRight className="h-5 w-5" aria-hidden="true" />
+            </button>
+
+            <div className="absolute inset-x-0 bottom-3 flex items-center justify-center sm:bottom-5">
+              <div className="flex items-center rounded-full bg-black/25 px-1.5 backdrop-blur-md">
+                {slides.map((slide, i) => (
+                  <button
+                    key={slide.id}
+                    type="button"
+                    onClick={() => go(i)}
+                    aria-label={`Ir a la diapositiva ${i + 1}`}
+                    aria-current={i === current ? "true" : undefined}
+                    className="grid h-7 w-6 place-items-center"
+                  >
+                    <span
+                      className={`block h-2 rounded-full bg-white transition-all duration-300 motion-reduce:transition-none ${
+                        i === current ? "w-5 opacity-100" : "w-2 opacity-50"
+                      }`}
+                    />
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {enableAutoplay && !reducedMotion && (
+              <button
+                type="button"
+                onClick={() => setUserPaused((p) => !p)}
+                aria-label={
+                  userPaused
+                    ? "Reanudar la presentación"
+                    : "Pausar la presentación"
+                }
+                className="absolute bottom-3 right-3 grid h-9 w-9 place-items-center rounded-full bg-black/30 text-white backdrop-blur-md transition-colors hover:bg-black/50 sm:bottom-5 sm:right-5"
+              >
+                {userPaused ? (
+                  <Play className="h-4 w-4" aria-hidden="true" />
+                ) : (
+                  <Pause className="h-4 w-4" aria-hidden="true" />
+                )}
+              </button>
+            )}
+          </>
+        )}
+      </section>
+    </div>
   );
 }

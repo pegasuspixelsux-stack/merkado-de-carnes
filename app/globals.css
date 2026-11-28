@@ -27,22 +27,22 @@
 
   .dark {
     /* Dark Mode - Dark Espresso & Terracotta Ember */
-    --background: 18 30% 7%; /* Deep Espresso Night (#170F0B) */
+    --background: 20 38% 11%; /* Dark Roast Brown (#271A11) */
     --foreground: 30 25% 95%; /* Warm Tan White (#FAF5EF) */
-    --card: 18 25% 12%; /* Roasted Timber / Dark Saddle (#261A14) */
+    --card: 20 32% 16%; /* Saddle Brown (#36261C) */
     --card-foreground: 30 25% 95%;
-    --popover: 18 25% 12%;
+    --popover: 20 32% 16%;
     --popover-foreground: 30 25% 95%;
     --primary: 16 65% 48%; /* Radiant Terracotta (#C8532B) */
     --primary-foreground: 30 25% 98%;
-    --secondary: 18 20% 18%; /* Deep Tan Shadow (#33241C) */
+    --secondary: 20 28% 20%; /* Deep Tan Shadow (#41301F) */
     --secondary-foreground: 30 25% 95%;
-    --muted: 18 20% 18%;
-    --muted-foreground: 30 15% 65%;
+    --muted: 20 28% 20%;
+    --muted-foreground: 32 28% 78%; /* Warm Sand Text (#D7C8B5), ~9:1 on the background */
     --accent: 28 75% 52%; /* Ember Flame Accent (#DF7828) */
     --accent-foreground: 0 0% 100%;
-    --border: 18 20% 20%; /* Dark Clay Border (#3D2B22) */
-    --input: 18 20% 20%;
+    --border: 22 26% 26%; /* Clay Border (#54402F) */
+    --input: 22 26% 26%;
     --ring: 16 65% 48%;
   }
 }

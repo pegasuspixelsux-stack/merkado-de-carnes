@@ -30,7 +30,7 @@ export default function CartBar() {
     <>
       <div aria-live="polite" role="status" className="pointer-events-none fixed inset-x-0 bottom-20 z-40 flex justify-center px-4">
         {toastVisible && (
-          <p className="rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background shadow-lg">
+          <p className="rounded-xl bg-foreground px-4 py-2 text-sm font-medium text-background shadow-lg">
             {cart.toast?.message}
           </p>
         )}
@@ -38,11 +38,11 @@ export default function CartBar() {
 
       {cart.itemCount > 0 && (
         <div className="pointer-events-none fixed inset-x-0 bottom-4 z-40 flex justify-center px-4">
-          <div className="glass pointer-events-auto flex items-center gap-1 rounded-full border border-border bg-background/80 p-1.5 shadow-xl backdrop-blur-xl">
+          <div className="glass pointer-events-auto flex items-center gap-1 rounded-xl border border-border bg-background/80 p-1.5 shadow-xl backdrop-blur-xl">
             <button
               type="button"
               onClick={() => setOpen(true)}
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-all hover:bg-primary/90 active:scale-[0.97]"
+              className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-all hover:bg-primary/90 active:scale-[0.97]"
             >
               <ShoppingBag className="h-4 w-4" aria-hidden="true" />
               Ver pedido
@@ -54,7 +54,7 @@ export default function CartBar() {
               type="button"
               onClick={() => cart.items.forEach((i) => cart.removeItem(i.product.id))}
               aria-label="Vaciar el pedido"
-              className="grid h-10 w-10 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-foreground"
+              className="grid h-10 w-10 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-foreground"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
