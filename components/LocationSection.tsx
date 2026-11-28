@@ -1,7 +1,8 @@
 import { Clock, MapPin, Navigation } from "lucide-react";
 import { storeInfo } from "@/config/storeInfo";
+import MobileCollapsible from "@/components/MobileCollapsible";
 
-// Where to find the shop: address, region, hours and a map. The map is a keyless Google Maps
+// Where to find the shop: address, region, hours and a map. Collapses behind its heading on phones. The map is a keyless Google Maps
 // embed, loaded lazily. Content lives in config/storeInfo.ts.
 export default function LocationSection() {
   const { location, region, hours } = storeInfo;
@@ -9,18 +10,11 @@ export default function LocationSection() {
   const q = encodeURIComponent(query);
 
   return (
-    <section
+    <MobileCollapsible
       id="location"
-      aria-labelledby="location-title"
+      title="Ubicación"
       className="mx-auto w-full max-w-[1440px] px-3 pb-6 md:px-6 md:pb-12"
     >
-      <h2
-        id="location-title"
-        className="mb-3 text-2xl font-semibold tracking-tight text-walnut md:mb-6 md:text-3xl dark:text-white"
-      >
-        Ubicación
-      </h2>
-
       <div className="grid gap-3 md:grid-cols-[2fr_3fr] md:gap-6">
         <div className="flex flex-col gap-4 rounded-xl border border-walnut/15 bg-cream/70 p-4 text-walnut md:p-6 dark:border-white/10 dark:bg-card dark:text-white">
           <div className="flex gap-3">
@@ -66,6 +60,6 @@ export default function LocationSection() {
           />
         </div>
       </div>
-    </section>
+    </MobileCollapsible>
   );
 }

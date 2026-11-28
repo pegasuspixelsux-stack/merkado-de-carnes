@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Minus, Plus, X } from "lucide-react";
+import { ChevronDown, Minus, Plus, X } from "lucide-react";
+import { storeInfo } from "@/config/storeInfo";
 import { MAX_QUANTITY, QUANTITY_STEP, useCart } from "@/store/useCart";
 import type { PastaItem } from "@/types/pasta";
 import { formatPrice, formatQuantity } from "@/lib/format";
@@ -81,7 +82,7 @@ function SheetBody({ item, onClose }: { item: PastaItem; onClose: () => void }) 
       </header>
 
       <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-4">
-        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[14px]">
+        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl">
           <PastaImage
             key={item.imageUrl}
             url={item.imageUrl}
@@ -93,25 +94,40 @@ function SheetBody({ item, onClose }: { item: PastaItem; onClose: () => void }) 
         <h2 id="item-title" className="mt-4 text-2xl font-semibold leading-tight text-foreground">
           {item.title}
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
 
         <div className="mt-4 flex items-end justify-between gap-3">
           <p className="text-sm font-medium text-muted-foreground">Por {item.unit}</p>
           <p className="text-2xl font-semibold tracking-tight text-foreground">{formatPrice(item.price)}</p>
         </div>
 
-        <div className="mt-5">
-          <label htmlFor="item-instructions" className="mb-1.5 block text-sm font-medium text-foreground">
-            Instrucciones especiales <span className="font-normal text-muted-foreground">(opcional)</span>
-          </label>
-          <textarea
-            id="item-instructions"
-            rows={3}
-            value={instructions}
-            onChange={(e) => setInstructions(e.target.value)}
-            placeholder="Tipo de corte, espesor, punto de cocción…"
-            className="w-full rounded-xl border border-border bg-card px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-ring"
-          />
+        {/* Collapsible sections. Native <details> handles toggling, keyboard and screen readers. */}
+        <div className="mt-5 divide-y divide-border overflow-hidden rounded-xl border border-border">
+          {item.description && (
+            <Section title="Descripción" open>
+              <p>{item.description}</p>
+            </Section>
+          )}
+          {!soldOut && (
+            <Section title={instructions.trim() ? "Instrucciones especiales · agregadas" : "Instrucciones especiales"}>
+              <label htmlFor="item-instructions" className="sr-only">
+                Instrucciones especiales (opcional)
+              </label>
+              <textarea
+                id="item-instructions"
+                rows={3}
+                value={instructions}
+                onChange={(e) => setInstructions(e.target.value)}
+                placeholder="Tipo de corte, espesor, punto de cocción… (opcional)"
+                className="w-full rounded-lg border border-border bg-card px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-ring"
+              />
+            </Section>
+          )}
+          <Section title="Envío y retiro">
+            <p>{storeInfo.productInfo.shipping}</p>
+          </Section>
+          <Section title="Conservación">
+            <p>{storeInfo.productInfo.storage}</p>
+          </Section>
         </div>
       </div>
 
@@ -156,5 +172,21 @@ function SheetBody({ item, onClose }: { item: PastaItem; onClose: () => void }) 
         </button>
       </footer>
     </>
+  );
+}
+
+// One collapsible row in the detail sheet.
+function Section({ title, open, children }: { title: string; open?: boolean; children: React.ReactNode }) {
+  return (
+    <details open={open} className="group">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5 text-sm font-medium text-foreground transition-colors hover:bg-foreground/5 [&::-webkit-details-marker]:hidden">
+        {title}
+        <ChevronDown
+          className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-300 group-open:rotate-180 motion-reduce:transition-none"
+          aria-hidden="true"
+        />
+      </summary>
+      <div className="px-4 pb-4 text-sm leading-relaxed text-muted-foreground">{children}</div>
+    </details>
   );
 }

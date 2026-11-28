@@ -25,6 +25,14 @@ export const storeInfo = {
     note: "Retirá tu pedido en el local o pedí envío a domicilio en Maldonado y Punta del Este.",
   },
 
+  // Shared text for the collapsible sections in every product's detail sheet. Edit freely.
+  productInfo: {
+    shipping:
+      "Retirá en el local o pedí envío a domicilio en Maldonado y Punta del Este. Coordinamos el horario de entrega por WhatsApp al confirmar tu pedido.",
+    storage:
+      "Envasado al vacío. Conservá en la heladera entre 0 °C y 4 °C y consumí dentro de los días indicados en la etiqueta, o congelá para guardarlo más tiempo. Descongelá siempre en la heladera.",
+  },
+
   // Frequently asked questions, shown as a collapsible list. Edit, add or remove freely.
   faq: [
     {
