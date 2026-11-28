@@ -8,8 +8,8 @@ export default function AboutUsSection() {
   const { about } = storeInfo;
 
   return (
-    <section id="about" aria-labelledby="about-title" className="mt-10 scroll-mt-16 md:mt-16">
-      <div className="grid items-center gap-6 md:grid-cols-2 md:gap-12">
+    <section id="about" aria-labelledby="about-title" className="mt-20 scroll-mt-20 md:mt-32">
+      <div className="grid items-center gap-8 md:grid-cols-2 md:gap-16 lg:gap-24">
         <div>
           <p className="text-eyebrow uppercase text-secondary-label">Sobre nosotros</p>
           <h2 id="about-title" className="mt-0.5 text-card-title text-label text-balance md:text-large-title">

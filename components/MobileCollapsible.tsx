@@ -9,11 +9,14 @@ export default function MobileCollapsible({
   id,
   title,
   className = "",
+  desktopTitleInside = false,
   children,
 }: {
   id: string;
   title: string;
   className?: string;
+  // From md up, skip the heading above the content: the content shows the title itself.
+  desktopTitleInside?: boolean;
   children: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
@@ -30,7 +33,7 @@ export default function MobileCollapsible({
   return (
     <section id={id} aria-labelledby={`${id}-title ${id}-toggle`} className={`scroll-mt-16 ${className}`}>
       {/* Phones: the heading is a toggle. */}
-      <h2 className="mt-10 mb-3 md:hidden">
+      <h2 className="mt-20 mb-4 md:hidden">
         <button
           id={`${id}-toggle`}
           type="button"
@@ -49,7 +52,10 @@ export default function MobileCollapsible({
         </button>
       </h2>
       {/* md and up: a plain heading, content always shown. */}
-      <h2 id={`${id}-title`} className={`mt-10 mb-3 hidden md:block ${heading}`}>
+      <h2
+        id={`${id}-title`}
+        className={`mt-20 mb-4 hidden md:mt-32 ${desktopTitleInside ? "md:sr-only" : "md:block"} ${heading}`}
+      >
         {title}
       </h2>
 

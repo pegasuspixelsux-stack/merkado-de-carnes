@@ -92,7 +92,7 @@ export default function Footer() {
           </nav>
 
           {/* 4. Contact, location and hours */}
-          <div id="contact">
+          <div id="contact" className="scroll-mt-24">
             <h2 className={heading}>Contacto y ubicación</h2>
             <ul className="mt-4 space-y-3">
               <li className={row}>

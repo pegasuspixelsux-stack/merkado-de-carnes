@@ -111,14 +111,14 @@ export default function ProductRow({
       <li className="press card-surface relative hidden flex-col md:flex">
         <button type="button" onClick={() => onSelect(item)} aria-label={`Ver ${item.title}`} className="absolute inset-0 z-0" />
         <div className="pointer-events-none relative aspect-square w-full">{photo}</div>
-        <div className="pointer-events-none relative flex flex-1 flex-col p-4">
+        <div className="pointer-events-none relative flex flex-1 flex-col px-5 pt-5 pb-4">
           <p className="line-clamp-2 text-row-title font-semibold text-label">{item.title}</p>
           <p className="mt-0.5 line-clamp-2 font-serif text-row-subtitle text-secondary-label">
             {soldOut ? "Agotado" : item.description}
           </p>
           <div className="mt-auto pt-3">{price}</div>
         </div>
-        <div className="relative z-[1] flex items-center justify-between gap-2 px-4 pb-4">
+        <div className="relative z-[1] flex items-center justify-between gap-2 px-5 pb-5">
           {soldOut ? (
             <PillButton onClick={() => onSelect(item)} aria-label={`Ver ${item.title}`} className="w-full">
               Ver
@@ -132,7 +132,7 @@ export default function ProductRow({
             </>
           )}
         </div>
-        {caption && <p className="pointer-events-none relative -mt-2 px-4 pb-3 text-caption2 text-tertiary-label">{caption}</p>}
+        {caption && <p className="pointer-events-none relative -mt-3 px-5 pb-4 text-caption2 text-tertiary-label">{caption}</p>}
       </li>
     </>
   );

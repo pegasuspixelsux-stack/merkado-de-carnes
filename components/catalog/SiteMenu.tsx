@@ -6,6 +6,7 @@ import { X } from "lucide-react";
 export interface MenuLink {
   label: string;
   href: string; // an in-page anchor like "#faq"
+  onSelect?: () => void; // runs instead of scrolling to href (e.g. picking a category)
 }
 
 // Slide-in menu from the left, opened by the header's menu button. Links scroll to sections of
@@ -37,9 +38,13 @@ export default function SiteMenu({
     };
   }, [open, onClose]);
 
-  function go(e: React.MouseEvent, href: string) {
+  function go(e: React.MouseEvent, href: string, onSelect?: () => void) {
     e.preventDefault();
     onClose();
+    if (onSelect) {
+      onSelect();
+      return;
+    }
     if (href === "#top") window.scrollTo({ top: 0, behavior: "smooth" });
     else
       document
@@ -98,10 +103,10 @@ export default function SiteMenu({
               )}
               <ul className="card-surface flex flex-col py-1">
                 {sec.links.map((l) => (
-                  <li key={l.href}>
+                  <li key={l.label}>
                     <a
                       href={l.href}
-                      onClick={(e) => go(e, l.href)}
+                      onClick={(e) => go(e, l.href, l.onSelect)}
                       className="block px-4 py-3 text-row-title text-label active:bg-pill"
                     >
                       {l.label}

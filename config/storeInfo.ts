@@ -25,6 +25,22 @@ export const storeInfo = {
     note: "Retirá tu pedido en el local o pedí envío a domicilio en Maldonado y Punta del Este.",
   },
 
+  // Contact details shown in "Ubicación". The phone falls back to the WhatsApp number from the
+  // admin Ajustes when empty. DEMO VALUE: replace the email before going live.
+  contact: {
+    phone: "",
+    email: "contacto@ejemplo.com",
+  },
+
+  // Google rating shown under the hero buttons on tablet and desktop (hidden while rating is 0).
+  // DEMO VALUE for the MVP: replace with the real rating, review count and reviews link from the
+  // Google Business profile before going live.
+  googleReviews: {
+    rating: 5, // demo
+    count: 0, // number of reviews
+    url: "", // link to the Google reviews
+  },
+
   // Homepage ("Inicio") content. The hero's title and photos come from the admin Hero tab.
   home: {
     pageTitle: "Mercado de Carnes",

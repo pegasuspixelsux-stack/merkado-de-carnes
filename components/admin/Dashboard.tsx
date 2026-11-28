@@ -166,9 +166,10 @@ export default function Dashboard() {
   }
 
   // The whole dashboard fits one screen (100dvh): header and tabs on top, and the active screen
-  // fills the rest, scrolling inside itself. Content is up to 1440px wide.
+  // fills the rest, scrolling inside itself. `relative` on the frame and the panel keeps absolutely
+  // positioned bits (screen-reader labels) clipped inside, so the page never grows past the screen. Content is up to 1440px wide.
   return (
-    <div className="flex h-dvh flex-col overflow-hidden bg-background print:h-auto print:overflow-visible">
+    <div className="relative flex h-dvh flex-col overflow-hidden bg-background print:h-auto print:overflow-visible">
       <header className="glass shrink-0 print:hidden border-b border-walnut/15 bg-background/70 backdrop-blur-xl dark:border-white/10 dark:bg-background/70">
         {/* Brand left, section tabs centred, account actions right. On phones the tabs drop to a
             second row. */}
@@ -272,7 +273,7 @@ export default function Dashboard() {
           id="dashboard-panel"
           role="tabpanel"
           aria-labelledby={`tab-${current}`}
-          className={`min-h-0 flex-1 print:overflow-visible ${current === "ordering" ? "" : "overflow-y-auto pb-10"}`}
+          className={`relative min-h-0 flex-1 print:overflow-visible ${current === "ordering" ? "" : "overflow-y-auto pb-10"}`}
         >
           {current === "ordering" ? (
             <OrdersScreen role={staff.role} staffId={staff.user?.id ?? null} />

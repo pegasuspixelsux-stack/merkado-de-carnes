@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Beef, House, Search, ShoppingCart } from "lucide-react";
+import { Beef, CircleHelp, House, LayoutGrid, Phone, Search, ShoppingCart, Store } from "lucide-react";
 import FaqSection from "@/components/FaqSection";
 import LocationSection from "@/components/LocationSection";
 import AboutUsSection from "@/components/AboutUsSection";
@@ -15,7 +15,8 @@ import { usePastaInventory } from "@/hooks/usePastaInventory";
 import { useCart } from "@/store/useCart";
 import type { PastaItem } from "@/types/pasta";
 import CartDrawer from "./CartDrawer";
-import CategoryTabs from "./CategoryTabs";
+import CategoryTabs, { ALL } from "./CategoryTabs";
+import Pagination from "./Pagination";
 import DesktopTopNav from "./DesktopTopNav";
 import HomeHero from "./HomeHero";
 import ItemDetailSheet from "./ItemDetailSheet";
@@ -68,15 +69,39 @@ export default function HomeView() {
     return list;
   }, [categories, items]);
 
+  // Products shown: "Todos" or one category, 12 per page.
+  const PAGE_SIZE = 12;
+  const [selected, setSelected] = useState(ALL);
+  const [page, setPage] = useState(1);
+  const shownGroup = groups.find((g) => g.slug === selected);
+  const list = shownGroup ? shownGroup.items : groups.flatMap((g) => g.items);
+  const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+  const currentPage = Math.min(page, pages);
+  const pageItems = list.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+  const toCatalog = () =>
+    document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const selectCategory = (slug: string) => {
+    setSelected(slug);
+    setPage(1);
+    toCatalog();
+  };
+  const goToPage = (p: number) => {
+    setPage(p);
+    toCatalog();
+  };
 
-  // ?cat=<slug> (the footer's section links) scrolls to that category's card once it exists.
+
+  // ?cat=<slug> (the footer's section links) selects that category and scrolls to the products.
   useEffect(() => {
     if (!hydrated) return;
     const slug = new URLSearchParams(window.location.search).get("cat");
-    if (slug)
-      document
-        .getElementById(`cat-${slug}`)
-        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (!slug) return;
+    const apply = () => {
+      setSelected(slug);
+      setPage(1);
+      document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    apply();
   }, [hydrated]);
 
   // Which tab is selected: Pedidos while the order is open, Cortes while the lists fill the middle
@@ -104,6 +129,43 @@ export default function HomeView() {
       badge: cart.itemCount,
     },
   ];
+  // Tablet and desktop top nav: page sections, the one in view highlighted.
+  const desktopTabs: Tab[] = [
+    { key: "inicio", label: "Inicio", icon: House },
+    { key: "catalog", label: "Catálogo", icon: LayoutGrid },
+    { key: "about", label: "Nosotros", icon: Store },
+    { key: "faq", label: "FAQs", icon: CircleHelp },
+    { key: "contact", label: "Contacto", icon: Phone },
+  ];
+  const [desktopActive, setDesktopActive] = useState("inicio");
+  useEffect(() => {
+    const ids = ["catalog", "about", "faq", "contact"]; // page order
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      let current = "inicio";
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 120) current = id;
+      }
+      // At the very bottom the last section wins even if its top never reaches the line.
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = "contact";
+      setDesktopActive(current);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+  function selectDesktopTab(key: string) {
+    if (key === "inicio") window.scrollTo({ top: 0, behavior: "smooth" });
+    else document.getElementById(key)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   function selectTab(key: string) {
     if (key === "inicio") window.scrollTo({ top: 0, behavior: "smooth" });
     else if (key === "cortes")
@@ -129,16 +191,16 @@ export default function HomeView() {
       {/* Tablet and desktop: one full-width top nav with the title, section links, search, menu and cart. */}
       <DesktopTopNav
         title={home.pageTitle}
-        tabs={tabs}
-        active={active}
-        onSelect={selectTab}
+        tabs={desktopTabs}
+        active={desktopActive}
+        onSelect={selectDesktopTab}
         onSearch={() => setSearchOpen(true)}
         onCart={() => setCartOpen(true)}
         cartCount={cart.itemCount}
         onMenu={() => setMenuOpen(true)}
         menuOpen={menuOpen}
       />
-      <main className="mx-auto w-full max-w-[1440px] flex-1 px-gutter pb-10">
+      <main className="mx-auto w-full max-w-[1440px] flex-1 px-gutter pb-20 md:pb-32">
 
         {/* Phones: large-title header (menu, title, cart). */}
         <div className="md:hidden">
@@ -190,21 +252,27 @@ export default function HomeView() {
           </button>
         </div>
 
-        <div className="flex flex-col gap-4 md:mt-6">
+        <div className="flex flex-col gap-4 md:mt-8">
           <HomeHero config={heroConfig} eyebrow={home.heroEyebrow} />
         </div>
 
-        {/* Scrolling category tabs, sticky under the compact title bar. */}
-        {hydrated && <CategoryTabs groups={groups} />}
 
         <section
           id="catalog"
           aria-labelledby="catalog-title"
-          className="scroll-mt-16"
+          className="mt-6 scroll-mt-16 md:mt-12"
         >
           <h2 id="catalog-title" className="sr-only">
             Cortes
           </h2>
+          {/* Category filter ("Todos" first), sticky under the bars above it while the products are on screen. */}
+          {hydrated && (
+            <CategoryTabs
+              groups={groups.map((g) => ({ slug: g.slug, name: g.name, count: g.items.length }))}
+              active={shownGroup ? selected : ALL}
+              onSelect={selectCategory}
+            />
+          )}
           {!hydrated ? (
             <div className="mt-4 flex flex-col gap-4" aria-hidden="true">
               {[0, 1].map((k) => (
@@ -212,29 +280,17 @@ export default function HomeView() {
               ))}
             </div>
           ) : groups.length ? (
-            <div className="mt-4 flex flex-col gap-6">
-              {groups.map((g) => (
-                <section
-                  key={g.id}
-                  id={`cat-${g.slug}`}
-                  aria-labelledby={`cat-${g.slug}-title`}
-                  className="scroll-mt-40"
-                >
-                  <h3 id={`cat-${g.slug}-title`} className="sr-only">
-                    {g.name}
-                  </h3>
-                  {/* One card per product: 1 column on phones, 2 on tablets, 3 on wide screens. */}
-                  <ul className="grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4">
-                    {g.items.map((item) => (
-                      <ProductRow
-                        key={item.id}
-                        item={item}
-                        onSelect={openDetail}
-                      />
-                    ))}
-                  </ul>
-                </section>
-              ))}
+            <div className="mt-6 md:mt-8">
+              <h3 className="sr-only">
+                {shownGroup ? shownGroup.name : "Todos los productos"}, página {currentPage} de {pages}
+              </h3>
+              {/* One card per product: 1 column on phones, 3 on tablets, 4 on wide screens. */}
+              <ul className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6 lg:grid-cols-4">
+                {pageItems.map((item) => (
+                  <ProductRow key={item.id} item={item} onSelect={openDetail} />
+                ))}
+              </ul>
+              <Pagination page={currentPage} pages={pages} onPage={goToPage} />
             </div>
           ) : (
             <div className="card-surface px-5 py-10 text-center">
@@ -248,9 +304,10 @@ export default function HomeView() {
           )}
         </section>
 
+        {/* After the products: Nosotros, FAQs, then Ubicación. */}
+        <AboutUsSection />
         <FaqSection />
         <LocationSection />
-        <AboutUsSection />
       </main>
 
       <div
@@ -290,10 +347,14 @@ export default function HomeView() {
             ? [
                 {
                   heading: "Categorías",
-                  links: groups.map((g) => ({
-                    label: g.name,
-                    href: `#cat-${g.slug}`,
-                  })),
+                  links: [
+                    { label: "Todos", href: "#catalog", onSelect: () => selectCategory(ALL) },
+                    ...groups.map((g) => ({
+                      label: g.name,
+                      href: "#catalog",
+                      onSelect: () => selectCategory(g.slug),
+                    })),
+                  ],
                 },
               ]
             : []),
