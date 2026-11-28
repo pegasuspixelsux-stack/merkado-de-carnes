@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// Horizontally scrolling category tabs under the hero. Sticks below the compact title bar while
-// scrolling. Tapping a tab scrolls to that category; the category in view is underlined, and its
+// Horizontally scrolling category tabs under the hero. Sticks below the compact title bar and the
+// sticky search bar (46 + 60px) while scrolling. Tapping a tab scrolls to that category; the category in view is underlined, and its
 // tab is kept visible in the strip.
 export default function CategoryTabs({ groups }: { groups: { slug: string; name: string }[] }) {
   const [active, setActive] = useState(groups[0]?.slug ?? "");
@@ -16,7 +16,7 @@ export default function CategoryTabs({ groups }: { groups: { slug: string; name:
     let frame = 0;
     const update = () => {
       frame = 0;
-      const line = 140; // px from the top of the viewport, just below the sticky bars
+      const line = 170; // px from the top of the viewport, just below the sticky bars
       let current = groups[0].slug;
       for (const g of groups) {
         const el = document.getElementById(`cat-${g.slug}`);
@@ -49,7 +49,7 @@ export default function CategoryTabs({ groups }: { groups: { slug: string; name:
   return (
     <nav
       aria-label="Categorías"
-      className="sticky top-[calc(env(safe-area-inset-top)+46px)] z-30 -mx-gutter mt-4 bg-app-bg/85 backdrop-blur-xl"
+      className="sticky top-[calc(env(safe-area-inset-top)+106px)] z-30 -mx-gutter mt-4 bg-app-bg/85 backdrop-blur-xl"
     >
       <div
         ref={strip}

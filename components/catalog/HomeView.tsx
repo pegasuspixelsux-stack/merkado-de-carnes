@@ -145,15 +145,18 @@ export default function HomeView() {
           menuOpen={menuOpen}
         />
 
-        {/* Search bar under the header. Opens the full-screen search. */}
-        <button
-          type="button"
-          onClick={() => setSearchOpen(true)}
-          className="press mb-4 flex h-11 w-full items-center gap-2 rounded-xl bg-pill px-3 text-left text-row-title text-secondary-label"
-        >
-          <Search className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
-          Buscá cortes, pollo, achuras…
-        </button>
+        {/* Search bar under the header, sticky under the compact title bar (the category tabs
+            stick right below it). Opens the full-screen search. 60px tall with its padding. */}
+        <div className="sticky top-[calc(env(safe-area-inset-top)+46px)] z-30 -mx-gutter mb-2 bg-app-bg/85 px-gutter py-2 backdrop-blur-xl">
+          <button
+            type="button"
+            onClick={() => setSearchOpen(true)}
+            className="press flex h-11 w-full items-center gap-2 rounded-xl bg-pill px-3 text-left text-row-title text-secondary-label"
+          >
+            <Search className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+            Buscá cortes, pollo, achuras…
+          </button>
+        </div>
 
         <div className="flex flex-col gap-4">
           <HomeHero config={heroConfig} eyebrow={home.heroEyebrow} />
@@ -222,7 +225,7 @@ export default function HomeView() {
                   key={g.id}
                   id={`cat-${g.slug}`}
                   aria-labelledby={`cat-${g.slug}-title`}
-                  className="scroll-mt-28"
+                  className="scroll-mt-40"
                 >
                   <h3 id={`cat-${g.slug}-title`} className="sr-only">
                     {g.name}
