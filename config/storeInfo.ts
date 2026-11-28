@@ -27,7 +27,7 @@ export const storeInfo = {
 
   // Homepage ("Inicio") content. The hero's title and photos come from the admin Hero tab.
   home: {
-    pageTitle: "Inicio",
+    pageTitle: "Mercado de Carnes",
     heroEyebrow: "Esta semana",
     promo: {
       title: "Packs familiares",

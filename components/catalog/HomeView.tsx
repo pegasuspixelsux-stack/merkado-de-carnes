@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Beef, House, Search, ShoppingBag } from "lucide-react";
+import { Beef, House, Search, ShoppingCart } from "lucide-react";
 import FaqSection from "@/components/FaqSection";
 import LocationSection from "@/components/LocationSection";
 import AboutUsSection from "@/components/AboutUsSection";
@@ -9,6 +9,7 @@ import GlassBottomNav, { type Tab } from "@/components/ui/GlassTabBar";
 import LargeTitleHeader from "@/components/ui/LargeTitleHeader";
 import PillButton from "@/components/ui/PillButton";
 import PromoCard from "@/components/ui/PromoCard";
+import { Badge } from "@/components/ui/Typography";
 import { storeInfo } from "@/config/storeInfo";
 import { useCategories } from "@/hooks/useCategories";
 import { useHeroConfig } from "@/hooks/useHeroConfig";
@@ -103,7 +104,7 @@ export default function HomeView() {
     {
       key: "pedidos",
       label: "Pedidos",
-      icon: ShoppingBag,
+      icon: ShoppingCart,
       badge: cart.itemCount,
     },
   ];
@@ -132,17 +133,36 @@ export default function HomeView() {
       <main className="mx-auto w-full max-w-[680px] flex-1 px-gutter pb-10">
         <LargeTitleHeader
           title={home.pageTitle}
-          avatarText={storeInfo.name
-            .split(/\s+/)
-            .filter((w) => w.length > 2)
-            .map((w) => w[0])
-            .join("")
-            .slice(0, 2)
-            .toUpperCase()}
-          avatarLabel={`Sobre ${storeInfo.name}`}
-          avatarHref="#about"
           onMenu={() => setMenuOpen(true)}
           menuOpen={menuOpen}
+          trailing={
+            <button
+              type="button"
+              onClick={() => setCartOpen(true)}
+              aria-label={
+                cart.itemCount
+                  ? `Ver pedido, ${cart.itemCount} ${cart.itemCount === 1 ? "producto" : "productos"}`
+                  : "Ver pedido"
+              }
+              className="press relative grid h-10 w-10 place-items-center rounded-full text-label"
+            >
+              <ShoppingCart
+                className="h-6 w-6"
+                strokeWidth={2.2}
+                aria-hidden="true"
+              />
+              {cart.itemCount > 0 && (
+                <span
+                  aria-hidden="true"
+                  className="absolute -right-0.5 -top-0.5 rounded-full ring-2 ring-[var(--app-bg)]"
+                >
+                  <Badge tone="count">
+                    {cart.itemCount > 99 ? "99+" : cart.itemCount}
+                  </Badge>
+                </span>
+              )}
+            </button>
+          }
         />
 
         {/* Search bar under the header, sticky under the compact title bar (the category tabs

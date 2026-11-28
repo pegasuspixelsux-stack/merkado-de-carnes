@@ -1,23 +1,19 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Menu } from "lucide-react";
 
-// Page header: a menu button on the left, the 34pt bold title centred, and a 40pt round avatar on
-// the right. When the header scrolls away, a compact 17pt title fades in on a blurred bar at the
-// top (the iOS collapse).
+// Page header: a menu button on the left, the bold title centred (34pt, shrinking on narrow
+// screens so it fits), and a 40pt control on the right (`trailing`, e.g. the cart). When the
+// header scrolls away, a compact 17pt title fades in on a blurred bar at the top (the iOS collapse).
 export default function LargeTitleHeader({
   title,
-  avatarText,
-  avatarLabel,
-  avatarHref,
+  trailing,
   onMenu,
   menuOpen = false,
 }: {
   title: string;
-  avatarText: string;
-  avatarLabel: string;
-  avatarHref?: string;
+  trailing?: ReactNode;
   onMenu?: () => void;
   menuOpen?: boolean;
 }) {
@@ -27,32 +23,21 @@ export default function LargeTitleHeader({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const io = new IntersectionObserver(
-      ([e]) => setCollapsed(!e.isIntersecting),
-      { threshold: 0 },
-    );
+    const io = new IntersectionObserver(([e]) => setCollapsed(!e.isIntersecting), { threshold: 0 });
     io.observe(el);
     return () => io.disconnect();
   }, []);
 
-  const avatar = (
-    <span className="grid h-10 w-10 place-items-center rounded-full bg-app-accent/15 text-[15px] font-semibold text-app-accent">
-      {avatarText}
-    </span>
-  );
-
   return (
     <>
-      {/* Compact bar, shown once the large title has scrolled away. */}
+      {/* Compact bar, shown once the header has scrolled away. */}
       <div
         aria-hidden="true"
         className={`liquid-glass fixed inset-x-0 top-0 z-40 !rounded-none !border-x-0 !border-t-0 pt-[env(safe-area-inset-top)] transition-opacity duration-200 motion-reduce:transition-none ${
           collapsed ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
-        <p className="py-3 text-center text-[17px] font-semibold leading-[22px] text-label">
-          {title}
-        </p>
+        <p className="truncate px-gutter py-3 text-center text-[17px] font-semibold leading-[22px] text-label">{title}</p>
       </div>
 
       <header
@@ -73,22 +58,10 @@ export default function LargeTitleHeader({
         ) : (
           <span />
         )}
-        <h1 className="truncate text-center text-large-title text-label">
+        <h1 className="text-center text-large-title text-label text-balance [font-size:clamp(22px,6.6vw,34px)] [line-height:1.15]">
           {title}
         </h1>
-        {avatarHref ? (
-          <a
-            href={avatarHref}
-            aria-label={avatarLabel}
-            className="press rounded-full"
-          >
-            {avatar}
-          </a>
-        ) : (
-          <span role="img" aria-label={avatarLabel}>
-            {avatar}
-          </span>
-        )}
+        {trailing ?? <span />}
       </header>
     </>
   );
