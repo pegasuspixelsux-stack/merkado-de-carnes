@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Beef, House, ShoppingBag } from "lucide-react";
+import { Beef, House, Search, ShoppingBag } from "lucide-react";
 import FaqSection from "@/components/FaqSection";
 import LocationSection from "@/components/LocationSection";
 import AboutUsSection from "@/components/AboutUsSection";
@@ -22,6 +22,7 @@ import ItemDetailSheet from "./ItemDetailSheet";
 import PastaImage from "./PastaImage";
 import ProductRow from "./ProductRow";
 import SearchSheet from "./SearchSheet";
+import SiteMenu from "./SiteMenu";
 
 // The homepage, laid out like the App Store "Today" tab: a large title, a hero card, a promo card,
 // one list card per category, then FAQ, location and about. A floating glass tab bar and search
@@ -46,6 +47,8 @@ export default function HomeView() {
 
   const [searchOpen, setSearchOpen] = useState(false);
   const closeSearch = useCallback(() => setSearchOpen(false), []);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
   const [cartOpen, setCartOpen] = useState(false);
   const closeCart = useCallback(() => setCartOpen(false), []);
 
@@ -66,13 +69,6 @@ export default function HomeView() {
     return list;
   }, [categories, items]);
 
-  const featured = useMemo(
-    () =>
-      items.find((i) => i.id === home.featuredProductId) ??
-      items.find((i) => i.available && i.imageUrl) ??
-      items.find((i) => i.available),
-    [items, home.featuredProductId],
-  );
   const promoGroup = groups.find((g) => g.slug === home.promo.categorySlug);
   const promoImage = promoGroup?.items.find((i) => i.imageUrl)?.imageUrl ?? "";
 
@@ -145,15 +141,22 @@ export default function HomeView() {
             .toUpperCase()}
           avatarLabel={`Sobre ${storeInfo.name}`}
           avatarHref="#about"
+          onMenu={() => setMenuOpen(true)}
+          menuOpen={menuOpen}
         />
 
+        {/* Search bar under the header. Opens the full-screen search. */}
+        <button
+          type="button"
+          onClick={() => setSearchOpen(true)}
+          className="press mb-4 flex h-11 w-full items-center gap-2 rounded-xl bg-pill px-3 text-left text-row-title text-secondary-label"
+        >
+          <Search className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+          Buscá cortes, pollo, achuras…
+        </button>
+
         <div className="flex flex-col gap-4">
-          <HomeHero
-            config={heroConfig}
-            eyebrow={home.heroEyebrow}
-            featured={featured}
-            onSelect={openDetail}
-          />
+          <HomeHero config={heroConfig} eyebrow={home.heroEyebrow} />
 
           {/* Promo card: tablet and desktop only (hidden on phones). */}
           {promoGroup && (
@@ -215,14 +218,23 @@ export default function HomeView() {
           ) : groups.length ? (
             <div className="mt-4 flex flex-col gap-6">
               {groups.map((g) => (
-                <section key={g.id} id={`cat-${g.slug}`} aria-labelledby={`cat-${g.slug}-title`} className="scroll-mt-28">
+                <section
+                  key={g.id}
+                  id={`cat-${g.slug}`}
+                  aria-labelledby={`cat-${g.slug}-title`}
+                  className="scroll-mt-28"
+                >
                   <h3 id={`cat-${g.slug}-title`} className="sr-only">
                     {g.name}
                   </h3>
                   {/* One card per product. */}
                   <ul className="flex flex-col gap-3">
                     {g.items.map((item) => (
-                      <ProductRow key={item.id} item={item} onSelect={openDetail} />
+                      <ProductRow
+                        key={item.id}
+                        item={item}
+                        onSelect={openDetail}
+                      />
                     ))}
                   </ul>
                 </section>
@@ -262,6 +274,34 @@ export default function HomeView() {
         active={active}
         onSelect={selectTab}
         onSearch={() => setSearchOpen(true)}
+      />
+
+      <SiteMenu
+        open={menuOpen}
+        onClose={closeMenu}
+        title={storeInfo.name}
+        sections={[
+          {
+            links: [
+              { label: "Inicio", href: "#top" },
+              { label: "Preguntas frecuentes", href: "#faq" },
+              { label: "Ubicación", href: "#location" },
+              { label: "Sobre nosotros", href: "#about" },
+              { label: "Contacto", href: "#contact" },
+            ],
+          },
+          ...(groups.length
+            ? [
+                {
+                  heading: "Categorías",
+                  links: groups.map((g) => ({
+                    label: g.name,
+                    href: `#cat-${g.slug}`,
+                  })),
+                },
+              ]
+            : []),
+        ]}
       />
 
       <SearchSheet

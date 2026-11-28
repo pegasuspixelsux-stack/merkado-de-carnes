@@ -1,19 +1,25 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Menu } from "lucide-react";
 
-// 34pt bold page title on the 20pt gutter, with a 40pt round avatar on the right. When the title
-// scrolls away, a compact 17pt title fades in on a blurred bar at the top (the iOS collapse).
+// Page header: a menu button on the left, the 34pt bold title centred, and a 40pt round avatar on
+// the right. When the header scrolls away, a compact 17pt title fades in on a blurred bar at the
+// top (the iOS collapse).
 export default function LargeTitleHeader({
   title,
   avatarText,
   avatarLabel,
   avatarHref,
+  onMenu,
+  menuOpen = false,
 }: {
   title: string;
   avatarText: string;
   avatarLabel: string;
   avatarHref?: string;
+  onMenu?: () => void;
+  menuOpen?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [collapsed, setCollapsed] = useState(false);
@@ -21,7 +27,10 @@ export default function LargeTitleHeader({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => setCollapsed(!e.isIntersecting), { threshold: 0 });
+    const io = new IntersectionObserver(
+      ([e]) => setCollapsed(!e.isIntersecting),
+      { threshold: 0 },
+    );
     io.observe(el);
     return () => io.disconnect();
   }, []);
@@ -41,13 +50,38 @@ export default function LargeTitleHeader({
           collapsed ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
-        <p className="py-3 text-center text-[17px] font-semibold leading-[22px] text-label">{title}</p>
+        <p className="py-3 text-center text-[17px] font-semibold leading-[22px] text-label">
+          {title}
+        </p>
       </div>
 
-      <header ref={ref} className="flex items-center justify-between gap-4 pt-[calc(env(safe-area-inset-top)+8px)] pb-3">
-        <h1 className="text-large-title text-label">{title}</h1>
+      <header
+        ref={ref}
+        className="grid grid-cols-[40px_1fr_40px] items-center gap-3 pt-[calc(env(safe-area-inset-top)+8px)] pb-3"
+      >
+        {onMenu ? (
+          <button
+            type="button"
+            onClick={onMenu}
+            aria-label="Abrir menú"
+            aria-expanded={menuOpen}
+            aria-controls="site-menu"
+            className="press grid h-10 w-10 place-items-center rounded-full text-label"
+          >
+            <Menu className="h-6 w-6" strokeWidth={2.2} aria-hidden="true" />
+          </button>
+        ) : (
+          <span />
+        )}
+        <h1 className="truncate text-center text-large-title text-label">
+          {title}
+        </h1>
         {avatarHref ? (
-          <a href={avatarHref} aria-label={avatarLabel} className="press rounded-full">
+          <a
+            href={avatarHref}
+            aria-label={avatarLabel}
+            className="press rounded-full"
+          >
             {avatar}
           </a>
         ) : (

@@ -29,9 +29,6 @@ export const storeInfo = {
   home: {
     pageTitle: "Inicio",
     heroEyebrow: "Esta semana",
-    // Product shown in the hero card's footer band. Leave empty to use the first available
-    // product that has a photo.
-    featuredProductId: "",
     promo: {
       title: "Packs familiares",
       tag: "Promo",

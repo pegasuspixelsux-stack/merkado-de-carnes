@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 import { Eyebrow } from "./Typography";
 
 // Big feature card (4:5). Full-bleed media, eyebrow + title at the bottom-left, and an optional
-// translucent footer band across the bottom (thumb, name/subtitle, pill button).
+// translucent footer band across the bottom (thumb, name/subtitle, pill button). The text carries a
+// soft shadow for legibility; the admin's overlay settings can darken the photo further.
 export default function HeroCard({
   media,
   eyebrow,
@@ -19,15 +20,20 @@ export default function HeroCard({
   return (
     <article className="card-surface relative isolate aspect-[4/5] w-full">
       <div className="absolute inset-0 -z-10">{media}</div>
-      {/* Legibility gradient under the text. */}
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
 
       <div className="flex h-full flex-col justify-end">
         {(eyebrow || title) && (
           <div className="px-5 pb-6">
-            {eyebrow && <Eyebrow onMedia className="mb-0.5">{eyebrow}</Eyebrow>}
+            {eyebrow && (
+              <Eyebrow onMedia className="mb-0.5">
+                {eyebrow}
+              </Eyebrow>
+            )}
             {title && (
-              <h2 id={titleId} className="line-clamp-3 text-card-title text-on-media text-balance">
+              <h2
+                id={titleId}
+                className="line-clamp-3 text-card-title text-on-media text-balance [text-shadow:0_1px_12px_rgb(0_0_0/0.45)]"
+              >
                 {title}
               </h2>
             )}
@@ -55,14 +61,22 @@ export function HeroFooterBand({
 }) {
   return (
     <div className="flex min-h-[76px] items-center gap-3 bg-black/30 px-5 py-3 backdrop-blur-xl">
-      <div className="radius-thumb h-12 w-12 shrink-0 overflow-hidden ring-[0.5px] ring-white/20 ring-inset">{thumb}</div>
+      <div className="radius-thumb h-12 w-12 shrink-0 overflow-hidden ring-[0.5px] ring-white/20 ring-inset">
+        {thumb}
+      </div>
       <div className="min-w-0 flex-1">
         <p className="truncate text-row-title text-on-media">{title}</p>
-        {subtitle && <p className="truncate text-row-subtitle text-on-media/80">{subtitle}</p>}
+        {subtitle && (
+          <p className="truncate text-row-subtitle text-on-media/80">
+            {subtitle}
+          </p>
+        )}
       </div>
       <div className="flex shrink-0 flex-col items-center gap-1">
         {action}
-        {caption && <span className="text-caption2 text-on-media/70">{caption}</span>}
+        {caption && (
+          <span className="text-caption2 text-on-media/70">{caption}</span>
+        )}
       </div>
     </div>
   );
