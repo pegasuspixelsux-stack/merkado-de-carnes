@@ -7,7 +7,7 @@ export default function Home() {
   return (
     <>
       <HomeView />
-      <div className="pb-[calc(env(safe-area-inset-bottom)+96px)]">
+      <div className="pb-[calc(env(safe-area-inset-bottom)+96px)] md:pb-0">
         <Footer />
       </div>
     </>

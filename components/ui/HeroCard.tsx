@@ -18,7 +18,7 @@ export default function HeroCard({
   titleId?: string;
 }) {
   return (
-    <article className="card-surface relative isolate aspect-[4/5] w-full">
+    <article className="card-surface relative isolate aspect-[4/5] w-full md:aspect-[2/1]">
       <div className="absolute inset-0 -z-10">{media}</div>
 
       <div className="flex h-full flex-col justify-end">

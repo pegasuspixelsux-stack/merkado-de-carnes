@@ -101,7 +101,7 @@ function SheetBody({ item, onClose }: { item: PastaItem; onClose: () => void }) 
         </div>
 
         {/* Collapsible sections. Native <details> handles toggling, keyboard and screen readers. */}
-        <div className="mt-5 divide-y divide-border overflow-hidden rounded-xl border border-border">
+        <div className="card-surface mt-5 divide-y divide-border">
           {item.description && (
             <Section title="Descripción" open>
               <p>{item.description}</p>
@@ -186,7 +186,7 @@ function Section({ title, open, children }: { title: string; open?: boolean; chi
           aria-hidden="true"
         />
       </summary>
-      <div className="px-4 pb-4 text-sm leading-relaxed text-muted-foreground">{children}</div>
+      <div className="px-4 pb-4 font-serif text-[15px] leading-relaxed text-muted-foreground">{children}</div>
     </details>
   );
 }

@@ -49,7 +49,7 @@ export default function CategoryTabs({ groups }: { groups: { slug: string; name:
   return (
     <nav
       aria-label="Categorías"
-      className="sticky top-[calc(env(safe-area-inset-top)+106px)] z-30 -mx-gutter mt-4 bg-app-bg/85 backdrop-blur-xl"
+      className="sticky top-[calc(env(safe-area-inset-top)+106px)] z-30 -mx-gutter mt-4 bg-app-bg/85 backdrop-blur-xl md:top-16"
     >
       <div
         ref={strip}

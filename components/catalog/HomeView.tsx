@@ -7,8 +7,6 @@ import LocationSection from "@/components/LocationSection";
 import AboutUsSection from "@/components/AboutUsSection";
 import GlassBottomNav, { type Tab } from "@/components/ui/GlassTabBar";
 import LargeTitleHeader from "@/components/ui/LargeTitleHeader";
-import PillButton from "@/components/ui/PillButton";
-import PromoCard from "@/components/ui/PromoCard";
 import { Badge } from "@/components/ui/Typography";
 import { storeInfo } from "@/config/storeInfo";
 import { useCategories } from "@/hooks/useCategories";
@@ -18,14 +16,14 @@ import { useCart } from "@/store/useCart";
 import type { PastaItem } from "@/types/pasta";
 import CartDrawer from "./CartDrawer";
 import CategoryTabs from "./CategoryTabs";
+import DesktopTopNav from "./DesktopTopNav";
 import HomeHero from "./HomeHero";
 import ItemDetailSheet from "./ItemDetailSheet";
-import PastaImage from "./PastaImage";
 import ProductRow from "./ProductRow";
 import SearchSheet from "./SearchSheet";
 import SiteMenu from "./SiteMenu";
 
-// The homepage, laid out like the App Store "Today" tab: a large title, a hero card, a promo card,
+// The homepage, laid out like the App Store "Today" tab: a large title, a hero card,
 // one list card per category, then FAQ, location and about. A floating glass tab bar and search
 // button sit at the bottom and the content scrolls under them.
 export default function HomeView() {
@@ -70,8 +68,6 @@ export default function HomeView() {
     return list;
   }, [categories, items]);
 
-  const promoGroup = groups.find((g) => g.slug === home.promo.categorySlug);
-  const promoImage = promoGroup?.items.find((i) => i.imageUrl)?.imageUrl ?? "";
 
   // ?cat=<slug> (the footer's section links) scrolls to that category's card once it exists.
   useEffect(() => {
@@ -130,7 +126,22 @@ export default function HomeView() {
   return (
     <>
       {/* Bottom padding = tab bar (62) + its offset + breathing room, so the last card clears it. */}
-      <main className="mx-auto w-full max-w-[680px] flex-1 px-gutter pb-10">
+      {/* Tablet and desktop: one full-width top nav with the title, section links, search, menu and cart. */}
+      <DesktopTopNav
+        title={home.pageTitle}
+        tabs={tabs}
+        active={active}
+        onSelect={selectTab}
+        onSearch={() => setSearchOpen(true)}
+        onCart={() => setCartOpen(true)}
+        cartCount={cart.itemCount}
+        onMenu={() => setMenuOpen(true)}
+        menuOpen={menuOpen}
+      />
+      <main className="mx-auto w-full max-w-[1440px] flex-1 px-gutter pb-10">
+
+        {/* Phones: large-title header (menu, title, cart). */}
+        <div className="md:hidden">
         <LargeTitleHeader
           title={home.pageTitle}
           onMenu={() => setMenuOpen(true)}
@@ -164,10 +175,11 @@ export default function HomeView() {
             </button>
           }
         />
+        </div>
 
         {/* Search bar under the header, sticky under the compact title bar (the category tabs
             stick right below it). Opens the full-screen search. 60px tall with its padding. */}
-        <div className="sticky top-[calc(env(safe-area-inset-top)+46px)] z-30 -mx-gutter mb-2 bg-app-bg/85 px-gutter py-2 backdrop-blur-xl">
+        <div className="sticky top-[calc(env(safe-area-inset-top)+46px)] z-30 -mx-gutter mb-2 bg-app-bg/85 px-gutter py-2 backdrop-blur-xl md:hidden">
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
@@ -178,47 +190,8 @@ export default function HomeView() {
           </button>
         </div>
 
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4 md:mt-6">
           <HomeHero config={heroConfig} eyebrow={home.heroEyebrow} />
-
-          {/* Promo card: tablet and desktop only (hidden on phones). */}
-          {promoGroup && (
-            <div className="hidden md:block">
-              <PromoCard
-                background={
-                  <PastaImage
-                    key={promoImage}
-                    url={promoImage}
-                    alt=""
-                    className="h-full w-full object-cover"
-                  />
-                }
-                image={
-                  <PastaImage
-                    key={promoImage}
-                    url={promoImage}
-                    alt=""
-                    className="h-full w-full object-cover"
-                  />
-                }
-                title={home.promo.title}
-                tag={home.promo.tag}
-                subtitle={home.promo.subtitle}
-                action={
-                  <PillButton
-                    variant="media"
-                    onClick={() =>
-                      document
-                        .getElementById(`cat-${promoGroup.slug}`)
-                        ?.scrollIntoView({ behavior: "smooth", block: "start" })
-                    }
-                  >
-                    Ver
-                  </PillButton>
-                }
-              />
-            </div>
-          )}
         </div>
 
         {/* Scrolling category tabs, sticky under the compact title bar. */}
@@ -250,8 +223,8 @@ export default function HomeView() {
                   <h3 id={`cat-${g.slug}-title`} className="sr-only">
                     {g.name}
                   </h3>
-                  {/* One card per product. */}
-                  <ul className="flex flex-col gap-3">
+                  {/* One card per product: 1 column on phones, 2 on tablets, 3 on wide screens. */}
+                  <ul className="grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4">
                     {g.items.map((item) => (
                       <ProductRow
                         key={item.id}
@@ -283,7 +256,7 @@ export default function HomeView() {
       <div
         aria-live="polite"
         role="status"
-        className="pointer-events-none fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+86px)] z-40 flex justify-center px-gutter"
+        className="pointer-events-none fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+86px)] z-40 flex justify-center px-gutter md:bottom-6"
       >
         {toastVisible && (
           <p className="liquid-glass rounded-full px-4 py-2 text-[15px] font-semibold text-label">

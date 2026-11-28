@@ -35,8 +35,8 @@ export default function LoginForm() {
   }
 
   return (
-    <div className="w-full max-w-sm">
-      <h1 className="text-3xl font-semibold tracking-tight text-walnut dark:text-white">
+    <div className="card-surface w-full max-w-sm p-6 sm:p-8">
+      <h1 className="text-large-title text-label">
         Admin
       </h1>
       <p className="mt-2 text-sm text-muted dark:text-zinc-400">

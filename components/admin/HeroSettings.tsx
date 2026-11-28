@@ -12,7 +12,7 @@ import Modal from "./Modal";
 import Switch from "./Switch";
 
 const card =
-  "rounded-[14px] border border-walnut/15 bg-cream/70 p-5 sm:p-6 dark:border-white/10 dark:bg-card";
+  "card-surface p-5 sm:p-6";
 const input =
   "w-full rounded-xl border border-walnut/15 bg-cream px-3.5 py-2.5 text-sm text-walnut placeholder:text-zinc-500 focus:border-walnut/30 disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/10 dark:bg-background dark:text-white dark:focus:border-white/30";
 const label = "mb-1.5 block text-sm font-medium text-walnut dark:text-zinc-200";
@@ -294,7 +294,7 @@ export default function HeroSettings() {
 
   return (
     <div>
-      <h1 className="text-3xl font-semibold tracking-tight text-walnut dark:text-white">Portada</h1>
+      <h2 className="text-large-title text-label">Portada</h2>
       <p className="mt-2 text-sm text-muted dark:text-zinc-400">
         El carrusel de arriba del catálogo. Los cambios se guardan solos y se ven enseguida en el catálogo.
       </p>
@@ -600,7 +600,7 @@ export default function HeroSettings() {
 
       <Modal open={removing !== null} onClose={() => setRemoving(null)} labelledBy="slide-delete-title">
         <div className="p-6 sm:p-8">
-          <h2 id="slide-delete-title" className="text-xl font-semibold tracking-tight">¿Eliminar esta diapositiva?</h2>
+          <h2 id="slide-delete-title" className="text-section">¿Eliminar esta diapositiva?</h2>
           <p className="mt-2 text-sm text-muted dark:text-zinc-400">
             Sale de la portada al instante. Una imagen subida no se puede recuperar, así que habría que subirla de nuevo.
           </p>

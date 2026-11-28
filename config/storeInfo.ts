@@ -29,12 +29,6 @@ export const storeInfo = {
   home: {
     pageTitle: "Mercado de Carnes",
     heroEyebrow: "Esta semana",
-    promo: {
-      title: "Packs familiares",
-      tag: "Promo",
-      subtitle: "Todo para el asado",
-      categorySlug: "paquetes", // the button scrolls to this category's list
-    },
   },
 
   // Shared text for the collapsible sections in every product's detail sheet. Edit freely.

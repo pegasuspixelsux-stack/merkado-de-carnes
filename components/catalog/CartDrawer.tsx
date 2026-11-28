@@ -6,6 +6,7 @@ import { useSettings } from "@/hooks/useSettings";
 import { formatPrice, formatQuantity } from "@/lib/format";
 import { computeTotals } from "@/lib/order";
 import { buildOrderMessage, openWhatsApp, validateOrder, type OrderErrors } from "@/lib/whatsapp";
+import { ordersBackend } from "@/lib/orders";
 import { MAX_QUANTITY, QUANTITY_STEP, useCart, type Fulfillment } from "@/store/useCart";
 
 const field =
@@ -71,6 +72,21 @@ export default function CartDrawer({ open, onClose }: { open: boolean; onClose: 
       return;
     }
     setSendError("");
+    // Register the order in the dashboard as "new", with a copy of what was sent.
+    void ordersBackend.create({
+      ref: cart.orderRef,
+      fulfillment: cart.fulfillmentType,
+      customer: form,
+      lines: cart.items.map((i) => ({
+        productId: i.product.id,
+        title: i.product.title,
+        price: i.product.price,
+        unit: i.product.unit,
+        quantity: i.quantity,
+        ...(i.selectedCutNotes ? { notes: i.selectedCutNotes } : {}),
+      })),
+      totals: { subtotal: totals.subtotal, tax: totals.tax, delivery: totals.delivery, total: totals.total },
+    });
     cart.clearCart();
     cart.showToast("Pedido listo: confirmalo en WhatsApp");
     onClose();

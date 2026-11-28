@@ -53,7 +53,7 @@ export default function CategoryManager() {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight text-walnut dark:text-white">Categorías</h1>
+          <h1 className="text-large-title text-label">Categorías</h1>
           <p className="mt-2 text-sm text-muted dark:text-zinc-400">
             {categories.length} {categories.length === 1 ? "categoría" : "categorías"}. Son los filtros del catálogo y, si
             renombrás una, se actualiza en todos lados.
@@ -72,8 +72,8 @@ export default function CategoryManager() {
       )}
 
       {categories.length === 0 ? (
-        <div className="mt-10 rounded-[14px] border border-dashed border-walnut/15 px-6 py-20 text-center dark:border-white/15">
-          <h2 className="text-lg font-semibold text-walnut dark:text-white">Todavía no hay categorías</h2>
+        <div className="mt-10 radius-card border border-dashed border-walnut/15 px-6 py-20 text-center dark:border-white/15">
+          <h2 className="text-section text-label">Todavía no hay categorías</h2>
           <p className="mt-2 text-sm text-muted dark:text-zinc-400">
             Agregá una y aparece como filtro en el catálogo. Los productos sin categoría se ven en Todos.
           </p>
@@ -83,7 +83,7 @@ export default function CategoryManager() {
           </button>
         </div>
       ) : (
-        <ul className="mt-8 divide-y divide-walnut/15 overflow-hidden rounded-[14px] border border-walnut/15 dark:divide-white/10 dark:border-white/10">
+        <ul className="card-surface mt-8 divide-y divide-walnut/10 dark:divide-white/10">
           {categories.map((c) => {
             const n = countIn(c.id);
             return (
@@ -128,7 +128,7 @@ export default function CategoryManager() {
 
       <Modal open={deleting !== null} onClose={() => setDeleting(null)} labelledBy="category-delete-title">
         <div className="p-6 sm:p-8">
-          <h2 id="category-delete-title" className="text-xl font-semibold tracking-tight">
+          <h2 id="category-delete-title" className="text-section">
             ¿Eliminar {deleting?.name}?
           </h2>
           <p className="mt-2 text-sm text-muted dark:text-zinc-400">

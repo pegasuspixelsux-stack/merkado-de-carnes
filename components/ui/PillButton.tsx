@@ -16,7 +16,7 @@ export default function PillButton({
   const look =
     variant === "media"
       ? "bg-pill-on-media text-on-media backdrop-blur-md"
-      : "bg-pill text-app-accent";
+      : "bg-pill text-pill-text";
   return (
     <button
       type="button"

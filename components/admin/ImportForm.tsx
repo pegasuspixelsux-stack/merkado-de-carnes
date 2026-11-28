@@ -49,7 +49,7 @@ export default function ImportForm({
 
   return (
     <div className="p-6 sm:p-8">
-      <h2 id="import-dialog-title" className="text-xl font-semibold tracking-tight">
+      <h2 id="import-dialog-title" className="text-section">
         Importar productos
       </h2>
       <p className="mt-2 text-sm text-muted dark:text-zinc-400">
@@ -71,7 +71,7 @@ export default function ImportForm({
         disponible (si / no).
       </p>
 
-      <label className="mt-5 flex cursor-pointer items-center gap-3 rounded-2xl border border-dashed border-walnut/25 px-4 py-5 text-sm hover:border-walnut/50 dark:border-white/20">
+      <label className="mt-5 flex cursor-pointer items-center gap-3 radius-card border border-dashed border-walnut/25 px-4 py-5 text-sm hover:border-walnut/50 dark:border-white/20">
         <FileSpreadsheet className="h-5 w-5 shrink-0" aria-hidden="true" />
         <span className="min-w-0 truncate">{fileName || "Elegir archivo .csv o .xlsx"}</span>
         <input
@@ -94,7 +94,7 @@ export default function ImportForm({
             {valid.length} {valid.length === 1 ? "producto listo" : "productos listos"}
             {invalid > 0 && <span className="text-red-600"> · {invalid} con errores (se omiten)</span>}
           </p>
-          <ul className="mt-3 max-h-64 divide-y divide-walnut/10 overflow-y-auto rounded-2xl border border-walnut/15 text-sm dark:divide-white/10 dark:border-white/10">
+          <ul className="mt-3 max-h-64 divide-y divide-walnut/10 overflow-y-auto radius-card border border-walnut/15 text-sm dark:divide-white/10 dark:border-white/10">
             {rows.map((r) => (
               <li key={r.line} className="px-3.5 py-2.5">
                 <div className="flex items-baseline justify-between gap-3">

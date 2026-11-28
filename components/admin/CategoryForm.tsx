@@ -40,7 +40,7 @@ export default function CategoryForm({
 
   return (
     <form onSubmit={submit} noValidate className="p-6 sm:p-8">
-      <h2 id="category-dialog-title" className="text-xl font-semibold tracking-tight">
+      <h2 id="category-dialog-title" className="text-section">
         {category ? "Editar categoría" : "Agregar categoría nueva"}
       </h2>
 

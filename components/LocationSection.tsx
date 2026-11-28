@@ -12,8 +12,9 @@ export default function LocationSection() {
 
   return (
     <MobileCollapsible id="location" title="Ubicación">
-      <div className="flex flex-col gap-4">
-        <div className="card-surface relative aspect-[4/3]">
+      {/* Phones: map on top, details below. From md up: details left, map right. */}
+      <div className="grid gap-4 md:grid-cols-2 md:gap-6">
+        <div className="card-surface relative aspect-[4/3] md:order-2 md:aspect-auto md:min-h-80">
           <iframe
             title={`Mapa: ${query}`}
             src={`https://www.google.com/maps?q=${q}&output=embed`}
@@ -23,7 +24,7 @@ export default function LocationSection() {
           />
         </div>
 
-        <div className="card-surface flex flex-col gap-4 px-5 pt-5 pb-6">
+        <div className="card-surface flex flex-col gap-4 px-5 pt-5 pb-6 md:order-1 md:justify-center">
           <div className="flex items-center gap-3">
             <span className="radius-thumb grid h-12 w-12 shrink-0 place-items-center bg-pill text-app-accent">
               <MapPin className="h-6 w-6" aria-hidden="true" />

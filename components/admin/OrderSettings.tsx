@@ -5,7 +5,7 @@ import { useSettings } from "@/hooks/useSettings";
 import type { StoreSettings } from "@/lib/settings";
 
 const card =
-  "rounded-[14px] border border-walnut/15 bg-cream/70 p-5 sm:p-6 dark:border-white/10 dark:bg-card";
+  "card-surface p-5 sm:p-6";
 const input =
   "w-full rounded-xl border border-walnut/15 bg-cream px-3.5 py-2.5 text-sm text-walnut placeholder:text-zinc-500 focus:border-walnut/30 dark:border-white/10 dark:bg-background dark:text-white dark:focus:border-white/30";
 const label = "mb-1.5 block text-sm font-medium text-walnut dark:text-zinc-200";
@@ -54,7 +54,7 @@ export default function OrderSettings() {
 
   return (
     <form onSubmit={onSave} noValidate>
-      <h1 className="text-3xl font-semibold tracking-tight text-walnut dark:text-white">Pedidos</h1>
+      <h2 className="text-large-title text-label">Ajustes de pedidos</h2>
       <p className="mt-2 text-sm text-muted dark:text-zinc-400">
         Datos que se usan al armar el pedido y enviarlo por WhatsApp.
       </p>

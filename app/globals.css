@@ -5,43 +5,45 @@
 
 @layer base {
   :root {
-    /* Light Mode - Warm Tan & Natural Sand */
-    --background: 34 28% 95%; /* Warm Sand / Light Linen (#F7F4EF) */
-    --foreground: 20 28% 15%; /* Deep Espresso Brown (#31231A) */
-    --card: 36 33% 98%; /* Soft Cream White (#FAF8F5) */
-    --card-foreground: 20 28% 15%;
-    --popover: 36 33% 98%;
-    --popover-foreground: 20 28% 15%;
-    --primary: 16 68% 42%; /* Warm Terracotta (#B24823) */
-    --primary-foreground: 34 28% 98%;
-    --secondary: 32 24% 88%; /* Natural Tan Accent (#E8DFD3) */
-    --secondary-foreground: 20 28% 15%;
-    --muted: 32 20% 90%; /* Muted Sand (#EFE9E0) */
-    --muted-foreground: 20 16% 40%; /* Roasted Chestnut Text (#755B4C) */
-    --accent: 28 65% 50%; /* Roasted Amber (#CD6E28) */
-    --accent-foreground: 0 0% 100%;
-    --border: 32 22% 82%; /* Subtle Tan Border (#DDD1C3) */
-    --input: 32 22% 82%;
-    --ring: 16 68% 42%;
+    /* Light mode - "tuscan-sun" palette (50 #fdf7e7 … 950 #211803). Text-carrying steps are
+       700 and darker: 500/600 are too light for text (2.0 / 3.1 : 1 on white). */
+    --background: 44 85% 95%; /* tuscan-sun 50 (#FDF7E7) */
+    --foreground: 42 84% 10%; /* tuscan-sun 900 (#2F2204) */
+    --card: 0 0% 100%; /* white */
+    --card-foreground: 42 84% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 42 84% 10%;
+    --primary: 42 86% 30%; /* tuscan-sun 700 (#8E670B): white text on it 5.1:1 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 42 84% 90%; /* tuscan-sun 100 (#FBEED0) */
+    --secondary-foreground: 42 84% 10%;
+    --muted: 42 84% 90%;
+    --muted-foreground: 42 86% 30%; /* tuscan-sun 700: 4.8:1 on the background */
+    --accent: 42 85% 50%; /* tuscan-sun 500 (#ECAB13): highlights, with dark text */
+    --accent-foreground: 42 83% 7%; /* tuscan-sun 950 */
+    --border: 43 82% 81%; /* tuscan-sun 200 (#F7DDA1) */
+    --input: 43 82% 81%;
+    --ring: 42 86% 30%;
 
     /* ── App Store "Today" layout tokens (light). Change the palette here, in one place. ── */
-    --app-bg: #f7f4ef; /* page behind cards */
-    --app-card: #fffdfa; /* card surfaces */
-    --app-label: #31231a; /* primary text */
-    --app-secondary-label: #755b4c; /* subtitles, eyebrows */
-    --app-tertiary-label: #9a8576; /* tiny captions */
-    --app-accent: #b24823; /* button text, selected tab, links */
-    --app-pill-bg: #f0e8de; /* pill background on cards */
+    --app-bg: #fdf7e7; /* page behind cards: tuscan-sun 50 */
+    --app-card: #ffffff; /* card surfaces */
+    --app-label: #2f2204; /* primary text: 900 */
+    --app-secondary-label: #5e4408; /* subtitles, eyebrows: 800 */
+    --app-tertiary-label: #8e670b; /* tiny captions: 700 */
+    --app-accent: #8e670b; /* links, selected tab: 700 (5.1:1 on white) */
+    --app-pill-bg: #fbeed0; /* pill background: 100 */
+    --app-pill-text: #5e4408; /* pill text: 800 (7.9:1 on the pill) */
     --app-pill-bg-on-media: rgb(255 255 255 / 0.28); /* pill on photos */
     --app-badge: #d93b2b; /* notification badge */
-    --app-ad-badge: #cd6e28; /* "Promo" tag */
+    --app-ad-badge: #8e670b; /* "Promo" tag: 700 */
     --app-on-media: #ffffff; /* text on photos */
-    --app-thumb-border: rgb(49 35 26 / 0.08);
-    --app-card-shadow: 0 4px 24px rgb(49 35 26 / 0.08), 0 1px 3px rgb(49 35 26 / 0.04);
-    --app-glass-bg: rgb(255 253 250 / 0.6);
+    --app-thumb-border: rgb(47 34 4 / 0.08);
+    --app-card-shadow: 0 4px 24px rgb(47 34 4 / 0.08), 0 1px 3px rgb(47 34 4 / 0.04);
+    --app-glass-bg: rgb(255 255 255 / 0.6);
     --app-glass-border: rgb(255 255 255 / 0.6);
     --app-glass-highlight: rgb(255 255 255 / 0.7);
-    --app-tab-selected: rgb(49 35 26 / 0.07);
+    --app-tab-selected: rgb(236 171 19 / 0.16); /* 500 tint */
   }
 
   .dark {
@@ -72,6 +74,7 @@
     --app-tertiary-label: #a8957f;
     --app-accent: #ef8a5e;
     --app-pill-bg: #433024;
+    --app-pill-text: #ef8a5e;
     --app-pill-bg-on-media: rgb(255 255 255 / 0.28);
     --app-badge: #ff5a4a;
     --app-ad-badge: #df7828;
@@ -116,13 +119,15 @@
   --color-tertiary-label: var(--app-tertiary-label);
   --color-app-accent: var(--app-accent);
   --color-pill: var(--app-pill-bg);
+  --color-pill-text: var(--app-pill-text);
   --color-pill-on-media: var(--app-pill-bg-on-media);
   --color-badge: var(--app-badge);
   --color-ad-badge: var(--app-ad-badge);
   --color-on-media: var(--app-on-media);
 
-  /* System font (SF Pro on Apple devices). */
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Helvetica Neue", Arial, sans-serif;
+  /* Inter for the interface, Newsreader (font-serif) for running text. Set in app/layout.tsx. */
+  --font-sans: var(--font-inter), system-ui, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Type scale: 34 / 28 / 22 / 17 / 15 / 13 / 10. */
@@ -176,7 +181,7 @@ html.dark {
 body {
   background: var(--app-bg);
   color: var(--app-label);
-  font-family: var(--font-sans);
+  font-family: var(--font-inter), system-ui, "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color 0.3s ease, color 0.3s ease;
@@ -294,4 +299,38 @@ body {
     backdrop-filter: none;
     background-color: var(--app-card);
   }
+}
+
+/* Admin pages (/admin): always light, white background, neutral grey tones. The terracotta
+   accent stays. Applied by app/admin/layout.tsx. */
+.admin-theme {
+  --background: 0 0% 100%; /* white */
+  --foreground: 240 6% 10%; /* near-black grey #18181B */
+  --card: 240 5% 96%; /* light grey surface #F4F4F5 */
+  --card-foreground: 240 6% 10%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 240 6% 10%;
+  --secondary: 240 5% 94%;
+  --secondary-foreground: 240 6% 10%;
+  --muted: 240 5% 96%;
+  --muted-foreground: 240 4% 40%; /* grey text #5F5F67 */
+  --border: 240 6% 88%;
+  --input: 240 6% 88%;
+  --app-bg: #ffffff;
+  --app-card: #f4f4f5;
+  --app-label: #18181b;
+  --app-secondary-label: #5f5f67;
+  --app-tertiary-label: #8e8e96;
+  --app-pill-bg: #ececee;
+  --app-pill-text: #5e4408;
+  /* Accent from the tuscan-sun palette (700 for buttons and text, 500 for highlights). */
+  --primary: 42 86% 30%;
+  --primary-foreground: 0 0% 100%;
+  --accent: 42 85% 50%;
+  --accent-foreground: 42 83% 7%;
+  --ring: 42 86% 30%;
+  --app-accent: #8e670b;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  color-scheme: light;
 }

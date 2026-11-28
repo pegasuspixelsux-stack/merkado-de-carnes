@@ -11,7 +11,7 @@ export default function FaqSection() {
         {storeInfo.faq.map((item) => (
           <div key={item.q}>
             <dt className="text-row-title font-semibold text-label">{item.q}</dt>
-            <dd className="mt-1 text-row-subtitle text-secondary-label">{item.a}</dd>
+            <dd className="mt-1 font-serif text-[17px] leading-[23px] text-secondary-label">{item.a}</dd>
           </div>
         ))}
       </dl>

@@ -70,7 +70,7 @@ export default function ItemForm({
 
   return (
     <form onSubmit={submit} noValidate className="p-6 sm:p-8">
-      <h2 id="item-dialog-title" className="text-xl font-semibold tracking-tight">
+      <h2 id="item-dialog-title" className="text-section">
         {item ? "Editar producto" : "Agregar producto"}
       </h2>
 

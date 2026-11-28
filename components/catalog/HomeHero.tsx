@@ -12,6 +12,13 @@ function subscribeReducedMotion(onChange: () => void) {
   return () => mq.removeEventListener("change", onChange);
 }
 
+const WIDE = "(min-width: 768px)";
+function subscribeWide(onChange: () => void) {
+  const mq = window.matchMedia(WIDE);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+}
+
 // One crossfading slide. A broken link hides itself so the card's colour shows instead.
 function SlideImage({
   slide,
@@ -49,10 +56,13 @@ export default function HomeHero({
   config: HeroConfig;
   eyebrow: string;
 }) {
-  // The card is portrait, so the phone slides fit it best; the desktop set fills in when empty.
-  const slides = config.mobileSlides.length
-    ? config.mobileSlides
-    : config.desktopSlides;
+  // Phones get the portrait card and the phone slides; from md up the card is a 2:1 banner and
+  // uses the desktop slides. Either set fills in when the other is empty. Until the width is known
+  // (server render) no slide is requested, so a phone never downloads the desktop photo first.
+  const wide = useSyncExternalStore(subscribeWide, () => window.matchMedia(WIDE).matches, () => null);
+  const preferred = wide ? config.desktopSlides : config.mobileSlides;
+  const fallback = wide ? config.mobileSlides : config.desktopSlides;
+  const slides = wide === null ? [] : preferred.length ? preferred : fallback;
   const count = slides.length;
 
   const reducedMotion = useSyncExternalStore(

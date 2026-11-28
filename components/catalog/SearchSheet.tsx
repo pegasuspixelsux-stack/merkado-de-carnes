@@ -74,7 +74,7 @@ export default function SearchSheet({
         open ? "opacity-100" : "pointer-events-none translate-y-4 opacity-0"
       }`}
     >
-      <div className="mx-auto max-w-[680px] px-gutter pt-[calc(env(safe-area-inset-top)+12px)] pb-[calc(env(safe-area-inset-bottom)+32px)]">
+      <div className="mx-auto max-w-[1440px] px-gutter pt-[calc(env(safe-area-inset-top)+12px)] pb-[calc(env(safe-area-inset-bottom)+32px)]">
         <div className="flex items-center gap-3">
           <form role="search" onSubmit={(e) => e.preventDefault()} className="relative min-w-0 flex-1">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-secondary-label" aria-hidden="true" />
@@ -119,7 +119,7 @@ export default function SearchSheet({
         </p>
 
         {results.length ? (
-          <ul className="mt-4 flex flex-col gap-3">
+          <ul className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4">
             {results.map((item) => (
               <ProductRow key={item.id} item={item} onSelect={onSelect} />
             ))}

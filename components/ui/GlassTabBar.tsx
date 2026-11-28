@@ -25,7 +25,7 @@ export default function GlassBottomNav({
   onSearch: () => void;
 }) {
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 pb-[calc(env(safe-area-inset-bottom)+12px)]">
+    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 pb-[calc(env(safe-area-inset-bottom)+12px)] md:hidden">
       <div className="mx-auto flex max-w-[680px] items-center gap-2.5 px-gutter">
         <GlassTabBar tabs={tabs} active={active} onSelect={onSelect} />
         <GlassSearchButton onClick={onSearch} />
