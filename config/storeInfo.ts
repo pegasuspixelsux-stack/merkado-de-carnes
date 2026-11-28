@@ -25,6 +25,21 @@ export const storeInfo = {
     note: "Retirá tu pedido en el local o pedí envío a domicilio en Maldonado y Punta del Este.",
   },
 
+  // Homepage ("Inicio") content. The hero's title and photos come from the admin Hero tab.
+  home: {
+    pageTitle: "Inicio",
+    heroEyebrow: "Esta semana",
+    // Product shown in the hero card's footer band. Leave empty to use the first available
+    // product that has a photo.
+    featuredProductId: "",
+    promo: {
+      title: "Packs familiares",
+      tag: "Promo",
+      subtitle: "Todo para el asado",
+      categorySlug: "paquetes", // the button scrolls to this category's list
+    },
+  },
+
   // Shared text for the collapsible sections in every product's detail sheet. Edit freely.
   productInfo: {
     shipping:

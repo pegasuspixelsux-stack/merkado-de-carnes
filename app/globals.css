@@ -23,6 +23,25 @@
     --border: 32 22% 82%; /* Subtle Tan Border (#DDD1C3) */
     --input: 32 22% 82%;
     --ring: 16 68% 42%;
+
+    /* ── App Store "Today" layout tokens (light). Change the palette here, in one place. ── */
+    --app-bg: #f7f4ef; /* page behind cards */
+    --app-card: #fffdfa; /* card surfaces */
+    --app-label: #31231a; /* primary text */
+    --app-secondary-label: #755b4c; /* subtitles, eyebrows */
+    --app-tertiary-label: #9a8576; /* tiny captions */
+    --app-accent: #b24823; /* button text, selected tab, links */
+    --app-pill-bg: #f0e8de; /* pill background on cards */
+    --app-pill-bg-on-media: rgb(255 255 255 / 0.28); /* pill on photos */
+    --app-badge: #d93b2b; /* notification badge */
+    --app-ad-badge: #cd6e28; /* "Promo" tag */
+    --app-on-media: #ffffff; /* text on photos */
+    --app-thumb-border: rgb(49 35 26 / 0.08);
+    --app-card-shadow: 0 4px 24px rgb(49 35 26 / 0.08), 0 1px 3px rgb(49 35 26 / 0.04);
+    --app-glass-bg: rgb(255 253 250 / 0.6);
+    --app-glass-border: rgb(255 255 255 / 0.6);
+    --app-glass-highlight: rgb(255 255 255 / 0.7);
+    --app-tab-selected: rgb(49 35 26 / 0.07);
   }
 
   .dark {
@@ -44,6 +63,25 @@
     --border: 22 26% 26%; /* Clay Border (#54402F) */
     --input: 22 26% 26%;
     --ring: 16 65% 48%;
+
+    /* ── App Store "Today" layout tokens (dark). ── */
+    --app-bg: #1c130d;
+    --app-card: #2e2018;
+    --app-label: #faf5ef;
+    --app-secondary-label: #d7c8b5;
+    --app-tertiary-label: #a8957f;
+    --app-accent: #ef8a5e;
+    --app-pill-bg: #433024;
+    --app-pill-bg-on-media: rgb(255 255 255 / 0.28);
+    --app-badge: #ff5a4a;
+    --app-ad-badge: #df7828;
+    --app-on-media: #ffffff;
+    --app-thumb-border: rgb(255 255 255 / 0.08);
+    --app-card-shadow: none; /* the card colour separates it from the page */
+    --app-glass-bg: rgb(46 32 24 / 0.6);
+    --app-glass-border: rgb(255 255 255 / 0.12);
+    --app-glass-highlight: rgb(255 255 255 / 0.08);
+    --app-tab-selected: rgb(255 255 255 / 0.12);
   }
 }
 
@@ -70,8 +108,59 @@
   --color-walnut: hsl(var(--foreground));
   --color-muted: hsl(var(--muted-foreground)); /* used as text colour: text-muted */
   --color-cream: hsl(var(--card));
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* App layout colours (see --app-* above). */
+  --color-app-bg: var(--app-bg);
+  --color-app-card: var(--app-card);
+  --color-label: var(--app-label);
+  --color-secondary-label: var(--app-secondary-label);
+  --color-tertiary-label: var(--app-tertiary-label);
+  --color-app-accent: var(--app-accent);
+  --color-pill: var(--app-pill-bg);
+  --color-pill-on-media: var(--app-pill-bg-on-media);
+  --color-badge: var(--app-badge);
+  --color-ad-badge: var(--app-ad-badge);
+  --color-on-media: var(--app-on-media);
+
+  /* System font (SF Pro on Apple devices). */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Type scale: 34 / 28 / 22 / 17 / 15 / 13 / 10. */
+  --text-large-title: 34px;
+  --text-large-title--line-height: 41px;
+  --text-large-title--letter-spacing: -0.4px;
+  --text-large-title--font-weight: 700;
+  --text-card-title: 28px;
+  --text-card-title--line-height: 34px;
+  --text-card-title--letter-spacing: -0.6px;
+  --text-card-title--font-weight: 700;
+  --text-section: 22px;
+  --text-section--line-height: 28px;
+  --text-section--letter-spacing: -0.3px;
+  --text-section--font-weight: 700;
+  --text-eyebrow: 13px;
+  --text-eyebrow--line-height: 18px;
+  --text-eyebrow--letter-spacing: 0.2px;
+  --text-eyebrow--font-weight: 600;
+  --text-row-title: 17px;
+  --text-row-title--line-height: 22px;
+  --text-row-title--letter-spacing: -0.4px;
+  --text-row-subtitle: 15px;
+  --text-row-subtitle--line-height: 20px;
+  --text-button: 17px;
+  --text-button--line-height: 22px;
+  --text-button--font-weight: 700;
+  --text-caption2: 10px;
+  --text-caption2--line-height: 12px;
+  --text-tab: 10px;
+  --text-tab--line-height: 12px;
+  --text-tab--font-weight: 600;
+  --text-badge: 13px;
+  --text-badge--line-height: 16px;
+  --text-badge--font-weight: 600;
+
+  /* Spacing: one 20pt gutter everywhere. */
+  --spacing-gutter: 20px;
 }
 
 html {
@@ -85,9 +174,11 @@ html.dark {
 }
 
 body {
-  background: hsl(var(--background));
-  color: hsl(var(--foreground));
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  background: var(--app-bg);
+  color: var(--app-label);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
@@ -144,5 +235,63 @@ body {
   }
   .dark .glass {
     background-color: hsl(var(--card)) !important;
+  }
+}
+
+/* ── App Store "Today" layout utilities ───────────────────────────────────── */
+
+/* Continuous ("squircle") corners where supported; elsewhere a slightly larger plain radius. */
+@utility radius-card {
+  border-radius: 22px;
+  @supports (corner-shape: squircle) {
+    border-radius: 20px;
+    corner-shape: squircle;
+  }
+}
+@utility radius-thumb {
+  border-radius: 24%;
+  @supports (corner-shape: squircle) {
+    border-radius: 22.37%;
+    corner-shape: squircle;
+  }
+}
+
+/* Card surface: colour, 20pt continuous corners, soft shadow (none in dark mode), clipped content. */
+@utility card-surface {
+  background-color: var(--app-card);
+  box-shadow: var(--app-card-shadow);
+  overflow: hidden;
+  border-radius: 22px;
+  @supports (corner-shape: squircle) {
+    border-radius: 20px;
+    corner-shape: squircle;
+  }
+}
+
+/* Pressed state for cards and rows: scale to 0.97, ease out over 150ms, spring back. */
+@utility press {
+  transition: transform 150ms ease-out;
+  -webkit-tap-highlight-color: transparent;
+  &:active {
+    transform: scale(0.97);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:active {
+      transform: none;
+    }
+  }
+}
+
+/* "Liquid Glass" material for the floating tab bar and search button. */
+@utility liquid-glass {
+  background-color: var(--app-glass-bg);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 0.5px solid var(--app-glass-border);
+  box-shadow: 0 8px 32px rgb(0 0 0 / 0.12), inset 0 1px 0 var(--app-glass-highlight);
+  @media (prefers-reduced-transparency: reduce) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-color: var(--app-card);
   }
 }

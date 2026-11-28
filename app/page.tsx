@@ -1,40 +1,15 @@
-import { Suspense } from "react";
-import AnnouncementBar from "@/components/AnnouncementBar";
-import Navbar from "@/components/Navbar";
-import AboutUsSection from "@/components/AboutUsSection";
-import CatalogView from "@/components/catalog/CatalogView";
+import HomeView from "@/components/catalog/HomeView";
 import Footer from "@/components/Footer";
-import FaqSection from "@/components/FaqSection";
-import LocationSection from "@/components/LocationSection";
 
-// Both the nav and the catalog read ?q= from the URL, which needs a Suspense boundary.
-// The nav is a sticky bar above the hero, so its fallback is an empty bar of the same height.
-function NavFallback() {
-  return (
-    <div
-      aria-hidden="true"
-      className="sticky top-0 z-50 h-16 border-b border-transparent md:h-14"
-    />
-  );
-}
-
+// The homepage, laid out like the App Store "Today" tab (see components/catalog/HomeView.tsx).
+// The footer sits under it; its bottom padding lets it scroll clear of the floating tab bar.
 export default function Home() {
   return (
     <>
-      {/* Scrolled-state sentinel for the nav. Sits at the very top and scrolls away with the page. */}
-      <div id="top-sentinel" aria-hidden="true" className="pointer-events-none absolute left-0 top-0 h-6 w-px" />
-      <AnnouncementBar />
-      <Suspense fallback={<NavFallback />}>
-        <Navbar />
-      </Suspense>
-      <Suspense fallback={null}>
-        <CatalogView />
-      </Suspense>
-      <FaqSection />
-      <LocationSection />
-      {/* Full width, resting directly on the footer's top line. */}
-      <AboutUsSection />
-      <Footer />
+      <HomeView />
+      <div className="pb-[calc(env(safe-area-inset-bottom)+96px)]">
+        <Footer />
+      </div>
     </>
   );
 }

@@ -1,17 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/store/useCart";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+// The app uses the system font stack (SF Pro on Apple devices), set in globals.css.
 
 export const metadata: Metadata = {
   title: "Merkado",
@@ -20,9 +11,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  // Draw under the iPhone home indicator; the floating tab bar adds the safe-area inset itself.
+  viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F7F4EF" },
-    { media: "(prefers-color-scheme: dark)", color: "#271A11" },
+    { media: "(prefers-color-scheme: light)", color: "#f7f4ef" },
+    { media: "(prefers-color-scheme: dark)", color: "#1c130d" },
   ],
 };
 
@@ -34,14 +27,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es-UY"
-      className={`${geistSans.variable} ${geistMono.variable} h-full`}
+      className="h-full"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="flex min-h-full flex-col bg-background text-foreground antialiased">
+      <body className="flex min-h-full flex-col bg-app-bg text-label antialiased">
         <CartProvider>{children}</CartProvider>
       </body>
     </html>

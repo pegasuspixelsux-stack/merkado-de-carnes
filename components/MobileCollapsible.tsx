@@ -25,23 +25,23 @@ export default function MobileCollapsible({
     window.addEventListener("hashchange", check);
     return () => window.removeEventListener("hashchange", check);
   }, [id]);
-  const heading = "text-2xl font-semibold tracking-tight text-walnut md:text-3xl dark:text-white";
+  const heading = "text-section text-label";
 
   return (
-    <section id={id} aria-labelledby={`${id}-title ${id}-toggle`} className={className}>
+    <section id={id} aria-labelledby={`${id}-title ${id}-toggle`} className={`scroll-mt-16 ${className}`}>
       {/* Phones: the heading is a toggle. */}
-      <h2 className="m-0 md:hidden">
+      <h2 className="mt-10 mb-3 md:hidden">
         <button
           id={`${id}-toggle`}
           type="button"
           aria-expanded={open}
           aria-controls={`${id}-panel`}
           onClick={() => setOpen((o) => !o)}
-          className={`flex w-full items-center justify-between gap-4 py-2 text-left ${heading}`}
+          className={`flex w-full items-center justify-between gap-4 text-left ${heading}`}
         >
           {title}
           <ChevronDown
-            className={`h-6 w-6 shrink-0 text-muted transition-transform duration-300 motion-reduce:transition-none dark:text-muted-foreground ${
+            className={`h-6 w-6 shrink-0 text-secondary-label transition-transform duration-300 motion-reduce:transition-none ${
               open ? "rotate-180" : ""
             }`}
             aria-hidden="true"
@@ -49,11 +49,11 @@ export default function MobileCollapsible({
         </button>
       </h2>
       {/* md and up: a plain heading, content always shown. */}
-      <h2 id={`${id}-title`} className={`mb-6 hidden md:block ${heading}`}>
+      <h2 id={`${id}-title`} className={`mt-10 mb-3 hidden md:block ${heading}`}>
         {title}
       </h2>
 
-      <div id={`${id}-panel`} className={`${open ? "mt-3 block" : "hidden"} md:mt-0 md:block`}>
+      <div id={`${id}-panel`} className={`${open ? "block" : "hidden"} md:block`}>
         {children}
       </div>
     </section>
